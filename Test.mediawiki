@@ -1,4 +1,3 @@
-<span style="font-size: 120%;">
 <div style="background:#ffdddd;">
 '''DID YOU KNOW?'''
 
@@ -9627,4 +9626,4 @@ Currently supported are ('''FIXME''' add short description to each hook):
 The syntax of the scripting language and a detailed description of the capabilities of each script hook is beyond the scope of this reference guide. For more information, see [[ModScript (OpenXcom)]].
 
 If you're interested, please seek help on the OXCE forum: https://openxcom.org/forum/index.php/board,39.0.html
-</div>
+
