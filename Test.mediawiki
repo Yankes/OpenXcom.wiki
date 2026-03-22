@@ -3531,8 +3531,8 @@ Example:
       pos:
         - [6, 2, 0]
       ammoDef: [ [STR_RIFLE_CLIP, 0] ]  # list of loaded ammo with quantity
-                            # (quantity 0 = maximum),
-                            # example: [[type1, qty1],[type2, qty2],[type3, qty3],[type4, qty4]]
+                  # (quantity 0 = maximum), example:
+                  # [[type1, qty1],[type2, qty2],[type3, qty3],[type4, qty4]]
     - type: STR_GRENADE
       pos:
         - [7, 2, 0]
@@ -4000,12 +4000,15 @@ it also defines the body of a tank (32-images) in your spriteSheet or the change
       #third level of multipliers
       walkPercent: [100, 50] #cost of normal move type
       runPercent: [75, 75] #cost of run aka with `ctrl`
-      strafePercent: [100, 50] #cost of strafe when `ctrl` and only one tile aside
-      sneakPercent: [100, 50] #cost move type with `alt`, force unit to move on ground
+      strafePercent: [100, 50]  #cost of strafe when `ctrl`
+                                # and only one tile aside
+      sneakPercent: [100, 50] #cost move type with `alt`,
+                              # force unit to move on ground
     
       flyWalkPercent: [100, 50] #cost of normal move type in air
       flyRunPercent: [75, 75] #cost of run aka with `ctrl` in air
-      flyStrafePercent: [100, 50] #cost of strafe when `ctrl` and only one tile aside in air
+      flyStrafePercent: [100, 50] #cost of strafe when `ctrl`
+                                  # and only one tile aside in air
       flyUpPercent: [100, 0] #cost of flying up
       flyDownPercent: [100, 0] #cost of flying down
       climbUpPercent: [100, 50] #cost of climbing up
@@ -5087,17 +5090,21 @@ Example: This killCriteria can be awarded for two reasons: if the soldier kills 
 ```yaml
     killCriteria:
         -
-            1: ["STR_SECTOPOD_TERRORIST", "STR_LIVE_TERRORIST", "STATUS_DEAD", "BT_GRENADE"]
+            1: ["STR_SECTOPOD_TERRORIST", "STR_LIVE_TERRORIST",
+                  "STATUS_DEAD", "BT_GRENADE"]
         - 
-            1: ["STR_CYBERDISC_TERRORIST", "STR_LIVE_TERRORIST", "STATUS_DEAD", "BT_GRENADE"]
+            1: ["STR_CYBERDISC_TERRORIST", "STR_LIVE_TERRORIST",
+                  "STATUS_DEAD", "BT_GRENADE"]
 
 ```
 Example: This killCriteria is awarded for one reason: if the soldier has killed one hostile cyberdisc terrorist AND if the soldier has killed one hostile reaper terrorist.
 ```yaml
     killCriteria:
         -
-            1: ["STR_CYBERDISC", "STR_LIVE_TERRORIST", "FACTION_HOSTILE", "STATUS_DEAD"]
-            1: ["STR_REAPER", "STR_LIVE_TERRORIST", "FACTION_HOSTILE", "STATUS_DEAD"]
+            1: ["STR_CYBERDISC", "STR_LIVE_TERRORIST",
+                  "FACTION_HOSTILE", "STATUS_DEAD"]
+            1: ["STR_REAPER", "STR_LIVE_TERRORIST",
+                  "FACTION_HOSTILE", "STATUS_DEAD"]
 ```
 | -
 |- 
@@ -6929,7 +6936,9 @@ Example:
    rect_armor:
      x: 180
      y: 48
-     width: 130   # 90+20+20 (don't forget there are other translations than just EN and RU)
+     width: 130   # 90+20+20 (don't forget there
+                  #   are other translations than
+                  #   just EN and RU)
      height: 40   # 5 rows
 ```
 | -
@@ -6980,10 +6989,11 @@ Example:
     pages:
       - title: STR_PISTOL
         text: STR_PISTOL_UFOPEDIA
-        ammoSlot: 0                  # default for all pages
+        ammoSlot: 0   # default for all pages
       - title: STR_PISTOL
         text: STR_PISTOL_UFOPEDIA_2
-        ammoSlot: 1                  # ammo and attack types relevant for the second ammo slot (0 = first slot)
+        ammoSlot: 1   # ammo and attack types relevant
+                      # for the second ammo slot (0 = first slot)
       - title: STR_PISTOL_UFOPEDIA_TITLE_3
         text: STR_PISTOL_UFOPEDIA_3
         
@@ -8574,9 +8584,12 @@ Note: since OXCE v7.15, the factor can be also a decimal number, not only an int
 
 ```yaml
   gameOver:
-    loseMoney: loseGame       # cutscene ID that should be played when the player loses due to poor economy management
-    loseRating: loseGame      # cutscene ID that should be played when the player loses due to poor rating
-    loseDefeat: loseGame      # cutscene ID that should be played when the player loses the last base
+    loseMoney: loseGame   # cutscene ID that should be played when
+                          #   the player loses due to poor economy management
+    loseRating: loseGame  # cutscene ID that should be played when
+                          #   the player loses due to poor rating
+    loseDefeat: loseGame  # cutscene ID that should be played when
+                          #   the player loses the last base
 ```
 | <=
 |}
@@ -9216,13 +9229,24 @@ OXCE: number of additional units in reinforcement waves for '''dQty''' and '''ex
 Example (with some vanilla values):
 
 ```yaml
- difficultyCoefficientOverrides:
-   monthlyRatingThresholds: [-900, -800, -700, -600, -500]   # vanilla points; please note that only NEGATIVE numbers are accepted here
-   ufoFiringRateCoefficients: [100, 95, 90, 85, 80]          # percent of default... percentages instead of vanilla flat values
-   ufoEscapeCountdownCoefficients: [100, 95, 90, 85, 80]     # percent of default... percentages instead of vanilla flat values
-   retaliationTriggerOdds: [4, 8, 12, 16, 20]                # vanilla percentages
-   retaliationBaseRegionOdds: [50, 56, 62, 68, 74]           # vanilla percentages
-   aliensFacingCraftOdds: [0, 20, 40, 60, 80]                # vanilla percentages
+  difficultyCoefficientOverrides:
+    # vanilla points; please note that only NEGATIVE numbers are accepted here
+    monthlyRatingThresholds: [-900, -800, -700, -600, -500]
+  
+    # percent of default... percentages instead of vanilla flat values
+    ufoFiringRateCoefficients: [100, 95, 90, 85, 80]
+  
+    # percent of default... percentages instead of vanilla flat values
+    ufoEscapeCountdownCoefficients: [100, 95, 90, 85, 80]
+  
+    # vanilla percentages
+    retaliationTriggerOdds: [4, 8, 12, 16, 20]
+  
+    # vanilla percentages
+    retaliationBaseRegionOdds: [50, 56, 62, 68, 74]
+  
+    # vanilla percentages
+    aliensFacingCraftOdds: [0, 20, 40, 60, 80]
 
 ```
 | -
