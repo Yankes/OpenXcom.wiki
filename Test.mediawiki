@@ -5728,7 +5728,7 @@ Example: Normal retaliation odds for Veteran difficulty (in UFO) are 12%. If thi
 | 0
 |- style="background-color:#ddffdd;"
 | '''baseCustomMission'''
-| String ID of an alien deployment ('''not alien mission!!''') override for all alien bases inhabited by this alien race.
+| String ID of an alien deployment ( '''not alien mission!!''' ) override for all alien bases inhabited by this alien race.
 
 Applies to:
 * all starting condition checks
