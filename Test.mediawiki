@@ -186,9 +186,11 @@ The default starting base will also be used for New Battle screen.
 | '''randomSoldiers'''
 | Determines number and type of starting X-Com soldiers.
 If a mod contains more than one type of soldiers, this can also be specified with:
+```yaml
   randomSoldiers:
     STR_SOLDIER: 3
     STR_ANOTHER_SOLDIER: 7
+```
 | 0
 |-
 | '''scientists'''
@@ -348,6 +350,7 @@ Terrains can be restricted to certain areas on the globe with '''area: (''[lon1,
 These textures are primarily used for UFO landing/crash sites.
 
 Example 1:
+```yaml
  globe:
    textures:
      - id: 0
@@ -357,7 +360,9 @@ Example 1:
          - name: JUNGLE
            area: [0, 360, 0, 90]
 
+```
 Example 2:
+```yaml
  globe:
    textures:
      - id: 11
@@ -368,18 +373,21 @@ Example 2:
            weight: 25
          - name: CORAL
            weight: 25
+```
 | -
 |-
 | '''deployments'''
 | Defined by weighted alien deployments (can be more than one), which determine appearance for mission sites (e.g. terror sites, artifact sites, shipping lanes, etc.).
 
 Example:
+```yaml
  globe:
    textures:
      - id: -4
        deployments:
          STR_CARGO_SHIP_P1: 50
          STR_CRUISE_SHIP_P1: 50
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''baseTerrain'''
@@ -504,10 +512,12 @@ Defines one of the [[Geoscape (EU)#World Regions/Countries|world regions]], list
 | List of "rectangles" on the globe defined as ''[lon1, lon2, lat1, lat2]''. Any activity within these areas counts towards the region's graph activity.
 
 Example:
+```yaml
   regions:
     - type: STR_EUROPE
       areas:
         - [335, 60, -70, -35]
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''deleteOldAreas'''
@@ -529,28 +539,34 @@ Each mission zone itself is a list of '''mission areas''', where each area is de
 * or a single point (''[lon1, lon1, lat1, lat1]'') (a city) on the globe
 
 Example:
+```yaml
  missionZones: 
    - - [326, 353, -85, -81]
      - [132, 173, -79, -76]
    - - [302, 323, -80, -78]
      - [62, 66, -76, -75]
+```
 Areas used for mission site spawning additionally have:
 * a texture ID (from globe ruleset, this should be the alienDeployment-based texture, usually the ID is a negative number)
 * and optionally a city string ID (will be displayed on the globe if defined)
 
 Example:
+```yaml
  missionZones: 
    - - [326, 353, -85, -81, textureID, STR_CITY_NAME]
      - [132, 173, -79, -76, textureID, STR_CITY_NAME]
 
+```
 '''Important:''' Crossing the prime meridian in '''missionZones''' requires a different syntax - ''lon2'' cannot be smaller than ''lon1''! This syntax exception does not apply to region '''areas'''.
 
 Example:
+```yaml
  # Wrong crossing:
  [350, 8, 20, 30]
  # Correct crossing:
  [350, 368, 20, 30]  # 368 (=8+360) also represents 8 degrees, and satisfies the ''lon2 >= lon1'' condition
 
+```
 | -
 |-
 | '''missionRegion'''
@@ -671,6 +687,7 @@ Note: destruction can happen either in Base Defense mission or via Alien missile
 | '''buildCostItems'''
 | Items needed to build a facility and items "refunded" when the facility is dismantled.
 
+```yaml
   - type: STR_MY_FACILITY
     buildCostItems:
       STR_ALIEN_ALLOYS:
@@ -680,6 +697,7 @@ Note: destruction can happen either in Base Defense mission or via Alien missile
         build: 1
         refund: 1
 
+```
 | -
 |-
 | '''buildTime'''
@@ -823,6 +841,7 @@ FIXME: add a link to more detailed description of this feature!
 | '''sickBayAbsoluteBonus'''<br/>'''sickBayRelativeBonus'''
 | How much additional HP is healed per day.
 
+```yaml
   - type: STR_FIELD_HOSPITAL
     sickBayAbsoluteBonus: 0.75
     sickBayRelativeBonus: 0.0
@@ -836,6 +855,7 @@ FIXME: add a link to more detailed description of this feature!
     sickBayAbsoluteBonus: 90.0
     sickBayRelativeBonus: 0.0
 
+```
 Examples, considering the ruleset above:
 * with no facilities: 1 hp healed per day
 * with one field hospital: 1.75 hp per day
@@ -1607,11 +1627,15 @@ Note: If used on ammo, overrides weapon's values. This is also the case for othe
 Note:
 The '''vaporColor''' and '''vaporColorSurface''' indices are mod-specific since OXCE 7.1, not global anymore. If you want to use a vapor color from a parent mod, you need to specify it explicitly, for example:
 
+```yaml
   vaporColor: { mod: xcom2, index: 0 }
 
+```
 instead of
 
+```yaml
   vaporColor: 0
+```
 | -1
 |- style="background-color:#ddffdd;"
 | '''vaporDensitySurface'''
@@ -1813,6 +1837,7 @@ Damage override has many attributes, which are all described in [[#Item Damage T
 
 Small example:
 
+```yaml
   - type: STR_HWP_DISC_PLASMA_CANNON
     damageType: 5
     damageAlter:
@@ -1824,6 +1849,7 @@ Small example:
       ToWound: 0.12
       FireThreshold: 25
 
+```
 | -
 |-
 | '''meleePower'''
@@ -1851,6 +1877,7 @@ Note: strengthApplied is deprecated in OXCE. Use '''damageBonus''' instead, whic
 
 Example:
 
+```yaml
   - type: STR_EXAMPLE_1
     damageBonus:
       bravery: 2.5
@@ -1859,6 +1886,7 @@ Example:
     damageBonus:
       firing: [0.0, 0.01]
 
+```
 In the first example the power bonus is "250% of soldier's bravery minus 125".
 
 In the second example the power bonus is "0% of firing accuracy plus 1% of firing accuracy squared".
@@ -1925,12 +1953,14 @@ Note: skillApplied is deprecated in OXCE. Use '''meleeMultiplier''' instead, whi
 
 Example:
 
+```yaml
   - type: STR_EXAMPLE
     accuracyMultiplier:
       firing: 0.0
       throwing: 0.5
       melee: 0.5
 
+```
 In this example, the accuracy is based on 50% of unit's throwing skill and 50% of unit's melee skill... and 0% of unit's firing skill.
 | -
 |- style="background-color:#ddffdd;"
@@ -2065,6 +2095,7 @@ More info: https://openxcom.org/forum/index.php?topic=11843.msg165667#msg165667
 
 Example:
 
+```yaml
   - type: STR_WEAPON_WITH_4_AMMO_SLOTS
     ammo:
       0:
@@ -2084,6 +2115,7 @@ Example:
         tuLoad: 20
         tuUnload: 8
 
+```
 | -
 |-
 | '''autoShots'''
@@ -2099,6 +2131,7 @@ Example:
 
 Example 1:
 
+```yaml
   - type: STR_RIFLE_WITH_A_GRENADE_LAUNCHER
     confAimed:
       shots: 1
@@ -2120,8 +2153,10 @@ Example 1:
     confMelee:
       name: STR_PUNCH_IN_THE_FACE
 
+```
 Example 2: Battery-powered weapons: https://openxcom.org/forum/index.php/topic,9293.0.html
 
+```yaml
   - type: STR_LASGUN
     compatibleAmmo: [STR_LASGUN_CLIP]
     confAimed:
@@ -2132,8 +2167,10 @@ Example 2: Battery-powered weapons: https://openxcom.org/forum/index.php/topic,9
     tags:
       BPL_AIMED_2X_POWER: 1  # custom script
 
+```
 Example 3: Custom names and custom short names: https://openxcom.org/forum/index.php/topic,9742.msg143229.html#msg143229
 
+```yaml
  items:
    - type: STR_RIFLE
      confAimed:
@@ -2158,8 +2195,10 @@ Example 3: Custom names and custom short names: https://openxcom.org/forum/index
        STR_SMALL_BOOM_X2: "Double boom"
        STR_SMALL_BOOM_X2_SHORT: "Small (x{0})"
 
+```
 Example 4: Various probabilities overridden by shot type/action: https://openxcom.org/forum/index.php?topic=12537.msg170617#msg170617
 
+```yaml
  items:
    - type: STR_PISTOL
      confAimed:
@@ -2167,6 +2206,7 @@ Example 4: Various probabilities overridden by shot type/action: https://openxco
        ammoSpawnUnitChanceOverride: 20
        ammoSpawnItemChanceOverride: 30
 
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''psiAttackName'''
@@ -2222,6 +2262,7 @@ Tip: in OXCE more item battleTypes can be primed than in OpenXcom, for example a
 
 Example:
 
+```yaml
   - type: STR_FUNNY_WEAPON
     costAimed:
       time: 90
@@ -2229,6 +2270,7 @@ Example:
       morale: 65
       mana: 5
 
+```
 | -
 |-
 | '''flatRate'''
@@ -2240,6 +2282,7 @@ Example:
 
 Example:
 
+```yaml
   - type: STR_FUNNY_WEAPON
     costAimed:
       time: 90
@@ -2250,6 +2293,7 @@ Example:
       energy: true  # 20 energy (flat)
       mana: true    # 5 mana (flat)
 
+```
 | -
 |}
 
@@ -2269,7 +2313,9 @@ More info: https://openxcom.org/forum/index.php/topic,4230.0.html
 | '''manaExperience'''
 | How much mana experience points does the weapon provide. Since OXCE v6.6, this attribute also works on psi-amps (also on unsuccessful attempts).
 
+```yaml
   manaExperience: 250    # this means 2 points + 50% chance for a 3rd point (on every hit on hostile unit)
+```
 | 0
 |-
 | '''recover'''
@@ -2445,8 +2491,10 @@ Tip: size and position of buttons can also be adjusted using Interface ruleset (
 |- style="background-color:#ddffdd;"
 | '''inventoryMoveCost'''
 | Cost of moving item between slots. Does not apply to dropping items from hands.
+```yaml
  inventoryMoveCost:
    basePercent: 100 #TU multiplier of base cost
+```
 | 100
 |-
 | '''fixedWeapon'''
@@ -2528,6 +2576,7 @@ Defaults:
 
 Example/Defaults:
 
+```yaml
   fuseTriggerEvents:
     defaultBehavior: true
     throwTrigger: false
@@ -2535,6 +2584,7 @@ Example/Defaults:
     proximityTrigger: false
     proximityExplode: false
 
+```
 | <=
 |- style="background-color:#ddffdd;"
 | '''specialChance'''
@@ -2683,10 +2733,12 @@ Note: Mind-controlling friendlies is never possible, hardcoded. Panicking friend
 
 2/ How many times should an AI unit try to perform a melee attack (in the single go)? In vanilla, the unit used the melee attack until the target was neutralized or until it ran out of TUs. This attribute gives you the option to perform "hit and run".
 
+```yaml
   ai:
     useDelay: 1
     meleeHitCount: 15
 
+```
 | -1<br/>25
 |}
 
@@ -2874,6 +2926,7 @@ Example 2: Power = 100. Primary damage rolled = for example 140. ToArmorPre = 0.
 |- style="background-color:#ddffdd;"
 | '''RandomWound'''
 | Alters the above calculation. Default settings equal to vanilla calculations. Formula is quite hard to describe in words, so here's the code:
+```yaml
   if (damage > 0) {
     if (RandomWound) {
       if (RNG::generate(0, 10) < int(damage * ToWound)) {
@@ -2884,6 +2937,7 @@ Example 2: Power = 100. Primary damage rolled = for example 140. ToArmorPre = 0.
     }
   }
 
+```
 | true
 |- style="background-color:#ddffdd;"
 | '''ToTime'''
@@ -3169,6 +3223,7 @@ More info: https://openxcom.org/forum/index.php/topic,6668.0.html
 
 You can use this to make the same type of UFO have different [[#UFO Stats|stats]] depending on the alien race.
 
+```yaml
   - type: STR_TERROR_SHIP
     raceBonus:
       STR_MUTON:
@@ -3178,6 +3233,7 @@ You can use this to make the same type of UFO have different [[#UFO Stats|stats]
       STR_ETHEREAL:
         missionCustomDeploy: STR_END_OF_THE_WORLD
 
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''instaHyper'''
@@ -3420,6 +3476,7 @@ Hint: all maps with an XCOM/Alien craft require at least one map block assigned 
 
 Example:
 
+```yaml
   items:
     STR_ELERIUM:
       - [0, 0, 0]
@@ -3429,6 +3486,7 @@ Example:
   fuseTimers:
     STR_TIMEBOMB: [0, 30]
 
+```
 In this example 3 items are placed on the map block: 1 Elerium item and 2 Timebomb items. Both Timebomb items will be pre-primed with a random delay between 0 and 30 (each item will have a different delay). Elerium item will not be pre-primed :)
 | -
 |- style="background-color:#ddffdd;"
@@ -3437,6 +3495,7 @@ In this example 3 items are placed on the map block: 1 Elerium item and 2 Timebo
 
 Example:
 
+```yaml
   randomizedItems:
     - position: [12, 15, 2]
       amount: 3
@@ -3445,6 +3504,7 @@ Example:
       fuseTimerMin: 0  # default is -1 = not used
       fuseTimerMax: 0  # default is -1 = not used
 
+```
 In this example:
 * 3 items will be placed on the tile at coordinates [x,y,z] = [12, 15, 2]
 * all 3 items can be different (''mixed: true''); if you wanted 3 items of the same type use ''mixed: false''
@@ -3457,6 +3517,7 @@ In this example:
 
 Example:
 
+```yaml
   extendedItems:
     - type: STR_RIFLE
       pos:
@@ -3469,6 +3530,7 @@ Example:
       fuseTimerMin: 0  # default is -1 = not used
       fuseTimerMax: 0  # default is -1 = not used
 
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''craftInventoryTile'''
@@ -3575,6 +3637,7 @@ MCD Patches are '''NOT''' meant for mods and modders!
 
 Example:
 
+```yaml
   MCDPatches:
     - type: BARN: # /UFO/TERRAIN/BARN.MCD
       data:
@@ -3582,6 +3645,7 @@ Example:
         armor: 255 # make tile nearly indestructible 
         HEBlock: 200 # may block blaster bombs
 
+```
 === Map Scripts ===
 Defines how the battlescape maps are generated from the available map blocks, listed in "mapScripts:".
 
@@ -3913,6 +3977,7 @@ it also defines the body of a tank (32-images) in your spriteSheet or the change
 |- style="background-color:#ddffdd;"
 | '''moveCost'''
 | Detailed configs for custom move costs. Defaults:
+```yaml
     moveCost:
       #first level of multipliers
       basePercent: [100, 100] #overall move cost
@@ -3936,6 +4001,7 @@ it also defines the body of a tank (32-images) in your spriteSheet or the change
       climbUpPercent: [100, 50] #cost of climbing up
       climbDownPercent: [100, 50] #cost of climbing down
       gravLiftPercent: [100, 0] #cost for using gravLift
+```
 |
 |- style="background-color:#ddffdd;"
 | '''turnBeforeFirstStep'''
@@ -4249,12 +4315,14 @@ Note: The full penalty applies from behind, from sides the penalty is adjusted a
 | '''ai.targetWeightAsHostile'''<br/>'''ai.targetWeightAsHostileCivilians'''<br/>'''ai.targetWeightAsFriendly'''<br/>'''ai.targetWeightAsNeutral'''
 | More info: https://openxcom.org/forum/index.php?topic=6586.msg171202#msg171202
 
+```yaml
   ai:
     targetWeightAsHostile: ~ # use global value
     targetWeightAsHostileCivilians: 50
     targetWeightAsFriendly: ~ # use global value
     targetWeightAsNeutral: -100
 
+```
 | ~<br/>~<br/>~<br/>~
 |}
 
@@ -4302,6 +4370,7 @@ Note: this and all attributes below are defined under parent attribute '''recove
 
 Easiest way to explain how the formulaes are defined is using examples:
 
+```yaml
   armors:
     - type: STR_TEST_ARMOR_1
       meleeDodge:
@@ -4314,6 +4383,7 @@ Easiest way to explain how the formulaes are defined is using examples:
           flatHundred: 0.1           # 10% of 100 = 10 :)
           healthCurrent: 0.25        # 25% of current health
 
+```
 Armor 1 has melee dodge equal to 20% of soldier's reactions stat.
 
 Armor 2 has negative HP recovery of 10% of soldier's normalized stun level (simulating slowly losing HP when in shock); and positive energy recovery of 10 + 25% of soldier's current health.
@@ -4398,12 +4468,14 @@ Note: since OXCE v7.2, it can also be used to disable psi-training: https://open
 | '''dogfightExperience'''
 | A list of probabilities (0-100%) to improve a stat (only bravery, firing or reactions) after a successful Dogfight.
 
+```yaml
   - type: STR_SOLDIER
     dogfightExperience:
       bravery: 20   # 20% chance of improvement by 10
       reactions: 50 # 50% chance to improve by 1
       firing: 100   # guaranteed to improve by 1
 
+```
 | -
 |-
 | '''armor'''
@@ -4992,30 +5064,37 @@ Ninth corresponds to 2 gold stars.
 Tenth corresponds to 3 gold stars.
 
 Example: This criteria has 3 decoration levels: 1 bronze star, 2 silver stars, 3 gold stars. 
+```yaml
     criteria:
         totalAllAliensKilled: [1, 1, 2, 2, 2, 2, 3, 3, 3, 3]
+```
 | -
 |- 
 | '''killCriteria'''
 | This is the extra detail required by killsWithCriteriaCareer, killsWithCriteriaMission, or killsWithCriteriaTurn. The valid details are listed in the table under ''Kill Criteria''.
 
 Example: This killCriteria can be awarded for two reasons: if the soldier kills one sectopod terrorist with a grenade OR if the soldier kills one cyberdisc terrorist with a grenade.
+```yaml
     killCriteria:
         -
             1: ["STR_SECTOPOD_TERRORIST", "STR_LIVE_TERRORIST", "STATUS_DEAD", "BT_GRENADE"]
         - 
             1: ["STR_CYBERDISC_TERRORIST", "STR_LIVE_TERRORIST", "STATUS_DEAD", "BT_GRENADE"]
 
+```
 Example: This killCriteria is awarded for one reason: if the soldier has killed one hostile cyberdisc terrorist AND if the soldier has killed one hostile reaper terrorist.
+```yaml
     killCriteria:
         -
             1: ["STR_CYBERDISC", "STR_LIVE_TERRORIST", "FACTION_HOSTILE", "STATUS_DEAD"]
             1: ["STR_REAPER", "STR_LIVE_TERRORIST", "FACTION_HOSTILE", "STATUS_DEAD"]
+```
 | -
 |- 
 |}
 
 Full example 1: 
+```yaml
   - type: STR_MEDAL_FLANKSHOT_NAME
     description: STR_MEDAL_FLANKSHOT_DESCRIPTION
     sprite: 43
@@ -5027,13 +5106,16 @@ Full example 1:
       -
         1: ["SIDE_RIGHT", "FACTION_HOSTILE", "STATUS_DEAD"]
 
+```
 Full example 2:
+```yaml
   - type: STR_MEDAL_MERCY_CROSS_NAME
     description: STR_MEDAL_MERCY_CROSS_DESCRIPTION
     sprite: 35
     criteria:
       totalAllAliensStunned: [1, 1, 2, 2, 2, 2, 3, 3, 3, 3]
 
+```
 ''Scalar Criteria'' depend only on one number, and are generally the number of times some specific event has occured in a soldier's career:
 
 {| class="wikitable" width="100%"
@@ -5294,6 +5376,7 @@ More info: https://openxcom.org/forum/index.php/topic,7405.msg116840.html#msg116
 
 Example:
 
+```yaml
   commendations:
     - type: STR_MEDAL_ALIENS_KILLED
       description: STR_MEDAL_ALIENS_KILLED_DESCRIPTION
@@ -5305,6 +5388,7 @@ Example:
         -
           - [1, ["STATUS_DEAD", "FACTION_HOSTILE"]]
 
+```
 [[Criteria and KillCriteria Details]]
 
 === AI Units (Aliens/Civilians) ===
@@ -6812,12 +6896,14 @@ In OXCE, it is also applicable to ''Soldier types'' and ''Unit types'' articles.
 
 Example:
 
+```yaml
  - id: STR_SKYRANGER
    rect_stats:
      x: 7
      y: 42
      width: 307
      height: 125
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''rect_armor'''
@@ -6827,12 +6913,14 @@ More info: https://openxcom.org/forum/index.php?msg=174746
 
 Example:
 
+```yaml
  - id: STR_SECTOID_COMMANDER
    rect_armor:
      x: 180
      y: 48
      width: 130   # 90+20+20 (don't forget there are other translations than just EN and RU)
      height: 40   # 5 rows
+```
 | -
 |-
 | '''rect_text'''
@@ -6876,6 +6964,7 @@ More info: https://openxcom.org/forum/index.php?msg=174746
 
 Example:
 
+```yaml
   - id: STR_PISTOL
     pages:
       - title: STR_PISTOL
@@ -6887,6 +6976,7 @@ Example:
       - title: STR_PISTOL_UFOPEDIA_TITLE_3
         text: STR_PISTOL_UFOPEDIA_3
         
+```
 | Only one page using standard '''title''' and '''text'''.
 |}
 
@@ -6924,6 +7014,7 @@ Each trajectory has X flight segments and X+1 waypoints... please pause reading 
 
 The best explanation how the flight segments and waypoints are encoded in the ruleset is done via an example:
 
+```yaml
   waypoints:
     - [A, B, C]
     - [D, E, F]
@@ -6931,6 +7022,7 @@ The best explanation how the flight segments and waypoints are encoded in the ru
     - [J, K, L]
     - [M, N, P]
 
+```
 This example can be interpreted as:
 # go from zone A to zone D at altitude B and speed C
 # go from zone '''D to zone D''' at altitude E and speed F
@@ -7727,7 +7819,9 @@ Each line contains item set probabilities, with a number between 0 and 2 represe
 * 2 = third item set (e.g. heavy plasma/clip)
 
 For example:
+```yaml
   [ 2, 0, 0, 0, 0, 0, 0, 1, 1, 1 ]
+```
 would represent a 60% chance for pistols, 30% for rifles and 10% for heavy weapons.
 
 Note that the order does not matter, but the length DOES. Each line MUST have exactly 10 digits.
@@ -7795,6 +7889,7 @@ Adds or replaces sprites in an existing [[Image Formats|X-COM image file]], list
 |}
 
 Example:
+```yaml
  - type: GIANTBUNNY.PCK
    width: 32
    height: 40
@@ -7803,14 +7898,17 @@ Example:
      1: Resources/Bunny/Bunny01.bmp
      2: Resources/Bunny/Bunny02.gif
 
+```
 Another example: (takes advantage of the ability to drop numerous images into a single folder that will then behave like a spritesheet)
 
+```yaml
  - type: GIANTBUNNY.PCK
    width: 32
    height: 40
    files:
      0: Resources/Bunny/sprite/
 
+```
 Files within the specified folder should be numbered sequentially from the number defined above. "0" in this case.
 
 ==== Negative indices and cross-referencing other mods ====
@@ -7830,16 +7928,20 @@ If you were using these bigobs in your mod, you have 2 options how to fix it:
 # Option 1 (recommended): define/copy these bigobs in your mod as any other custom sprites, i.e. don't reuse the openxcom ones
 # Option 2: you can reuse the openxcom ones using a special syntax, which allows you to access objects from different mods, see example below
 
+```yaml
   items:
     - type: STR_MY_CUSTOM_SECTOPOD_WEAPON
       bigSprite: { mod: xcom1, index: 60 }
 
+```
 This example shows how to access sprite number 60 from xcom1 mod. There is also a special keyword '''master''', which allows you to access the master mod. The following example is equivalent to the previous example:
 
+```yaml
   items:
     - type: STR_MY_CUSTOM_SECTOPOD_WEAPON
       bigSprite: { mod: master, index: 60 }
 
+```
 '''Disclaimer:''' please be careful when addressing other mods than your own, the mod authors may decide to change their numbering at any time, rendering your references incorrect. Using this feature for anything else than addressing xcom1/xcom2 terror weapons is at your own risk.
 
 ==== Alternative for single sprites (OXCE only) ====
@@ -7850,16 +7952,20 @@ To make the ruleset smaller and easier to read, you can use the following altern
 
 Standard method:
 
+```yaml
   - type: SpriteName
     singleImage: true
     files:
       0: Resources/MyImage.png 
 
+```
 Alternative method:
 
+```yaml
   - typeSingle: SpriteName
     fileSingle: Resources/MyImage.png 
 
+```
 Notice how only 2 lines are needed instead of 4; and the beginning of both values is nicely aligned.
 
 ==== Reserved sprite/spritesheet names ====
@@ -7903,10 +8009,12 @@ Adds or replaces sounds in an existing [[SOUND|X-COM sound file]], listed in ''"
 |}
 
 Example:
+```yaml
  - type: BATTLE.CAT
    files:
      55: Resources/Sounds/sample.wav
 
+```
 '''When using .wav files, please pay attention to the file format!'''
 
 OpenXcom should work fine with:
@@ -7959,6 +8067,7 @@ Adds or replaces text strings in an existing [[Translations (OpenXcom)|OpenXcom 
 |}
 
 Example:
+```yaml
  - type: en-US
    strings:
      STR_SNIPER_RIFLE: Sniper Rifle
@@ -7976,6 +8085,7 @@ Example:
      STR_SNIPER_RIFLE: Снайперская винтовка
      STR_SNIPER_RIFLE_CLIP: Магазин к снайп. винтовке
 
+```
 '''Did you know?'''
 * Translations can also be provided in the same format as OpenXcom provides them for default languages (en-US and en-GB)
 * The advantage over using extraStrings is that the format can be used in Transifex, so that popular mods can be easily translated into many languages by many people in a more coordinated way
@@ -8117,6 +8227,7 @@ Each range has a format [min, max]. Use YAML standard tilde (~) to indicate empt
 |}
 
 Example:
+```yaml
   statStrings:
   - string: "x"
     psiStrength: [~, 30]
@@ -8149,6 +8260,7 @@ Example:
   - string: "r"
     reactions: [50, 59]
 
+```
 === Cutscenes ===
 
 Defines a video playlist or a slideshow sequence, listed in ''"cutscenes:"''.
@@ -8291,6 +8403,7 @@ More info: https://openxcom.org/forum/index.php/topic,7371.0.html
 
 Syntax:
 
+```yaml
   unitResponseSounds:
     - name: Starving Poet
       selectUnitSound:   [200, 201, 202, 203, 204]
@@ -8302,6 +8415,7 @@ Syntax:
       startMovingSound:  [310, 311, 312, 313]
       selectWeaponSound: [320, 321, 322, 323]
       annoyedSound:      [330, 331, 332, 333, 334, 335]
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''baseNamesFirst'''<br>
@@ -8309,6 +8423,7 @@ Syntax:
 '''baseNamesLast'''
 | Data for the random base name generator. '''baseNamesMiddle''' and '''baseNamesLast''' are optional. Example:
 
+```yaml
   baseNamesFirst:
     - Big
     - Huge
@@ -8322,12 +8437,14 @@ Syntax:
     - Port
     - Haven
     - Tavern
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''operationNamesFirst'''<br>
 '''operationNamesLast'''
 | Data for the random operation name generator. '''operationNamesLast''' is optional. Example:
 
+```yaml
   operationNamesFirst:
     - Blind
     - Burning
@@ -8344,6 +8461,7 @@ Syntax:
     - Rain
     - Star
     - Thunder
+```
 | -
 |}
 
@@ -8357,6 +8475,7 @@ Syntax:
 | '''startingTime'''
 | Specifies the date and time at the beginning of the game.
 Example:
+```yaml
   startingTime:
     second: 0
     minute: 0
@@ -8365,6 +8484,7 @@ Example:
     day: 1
     month: 1
     year: 1999
+```
 | Friday 1.1.1999 12:00:00
 |-
 | '''initialFunding'''
@@ -8374,6 +8494,7 @@ Example:
 | '''monthlyRatings'''
 | A list of monthly ratings. Each item contains a minimum required score and a corresponding String ID of the rating. Example:
 
+```yaml
   monthlyRatings:
     5000: STR_MT_RATING_AMAZING
     2000: STR_MT_RATING_PERFECT
@@ -8384,6 +8505,7 @@ Example:
     -350: STR_MT_RATING_BAD
     -99999: STR_MT_RATING_TERRIBLE
 
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''performanceBonusFactor'''
@@ -8439,10 +8561,12 @@ Note: since OXCE v7.15, the factor can be also a decimal number, not only an int
 | '''gameOver'''
 | A list of cutscene names for special events. More info: https://openxcom.org/forum/index.php/topic,7476.msg117830.html#msg117830
 
+```yaml
   gameOver:
     loseMoney: loseGame       # cutscene ID that should be played when the player loses due to poor economy management
     loseRating: loseGame      # cutscene ID that should be played when the player loses due to poor rating
     loseDefeat: loseGame      # cutscene ID that should be played when the player loses the last base
+```
 | <=
 |}
 
@@ -8541,8 +8665,10 @@ More info: https://openxcom.org/forum/index.php/topic,10845.0.html
 | '''flagByKills'''
 | OXCE allows to display flags next to soldier names, based on their nationality (resp. based on the name pool from which their name was chosen). If this setting is used, the flag will depend on the number of kills from soldier's diary instead.
 
+```yaml
   flagByKills: [10,20,30]
 
+```
 Example above means:
 * 0-10 kills = Flag0 sprite is used
 * 11-20 = Flag1 sprite
@@ -8619,6 +8745,7 @@ More info: https://openxcom.org/forum/index.php/topic,10195.msg143054.html#msg14
 | '''ufoTractorBeamSizeModifiers'''
 | The modifiers to a tractor beam's power based on a UFO's size.
 
+```yaml
   ufoTractorBeamSizeModifiers:
     - 400 # very small, tractor beams are 400% or 4x as effective
     - 200
@@ -8626,6 +8753,7 @@ More info: https://openxcom.org/forum/index.php/topic,10195.msg143054.html#msg14
     - 50
     - 25 # very large, tractor beams are 25% or 1/4x as effective
 
+```
 | [400, 200, 100, 50, 25]
 |- style="background-color:#ddffdd;"
 | '''hunterKillerFastRetarget'''
@@ -8708,11 +8836,13 @@ More info: https://openxcom.org/forum/index.php/topic,5108.0.html
 
 Defaults:
 
+```yaml
   lighting:
     enhanced: 0
     maxStatic: 16   #Careful, affects overall game performance!
     maxDynamic: 24  #Careful, affects overall game performance!
 
+```
 | <=
 |- style="background-color:#ddffdd;"
 | '''maxViewDistance'''
@@ -8797,6 +8927,7 @@ More info: https://openxcom.org/forum/index.php/topic,4057.msg59352.html#msg5935
 | '''missionRatings'''
 | A list of mission ratings. Each item contains a minimum required mission score and a corresponding String ID of the rating. Example:
 
+```yaml
   missionRatings:
     2000: STR_MS_RATING_HOLY_COW
     1000: STR_MS_RATING_AMAZING
@@ -8811,6 +8942,7 @@ More info: https://openxcom.org/forum/index.php/topic,4057.msg59352.html#msg5935
     -1000: STR_MS_RATING_DISASTER
     -99999: STR_MS_RATING_EPIC_FAIL
 
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''statisticalBulletConservation'''
@@ -8842,6 +8974,7 @@ More info: https://openxcom.org/forum/index.php/topic,7241.0.html
 
 Example:
 
+```yaml
   mana:
     enabled: false
     battleUI: false
@@ -8851,6 +8984,7 @@ Example:
     woundThreshold: 200             # default is 200
     replenishAfterMission: true
 
+```
 | see example
 |- style="background-color:#ddffdd;"
 | '''health'''
@@ -8860,10 +8994,12 @@ More info: https://openxcom.org/forum/index.php/topic,8020.0.html
 
 Example:
 
+```yaml
   health:
     woundThreshold: 100             # default is 100
     replenishAfterMission: true
 
+```
 | see example
 |}
 
@@ -8926,6 +9062,7 @@ OXCE: Defines a turn, from which the aliens are allowed to use waypoint-based we
 
 Example:
 
+```yaml
   ai:
     useDelayBlaster: 3
     useDelayFirearm: 1
@@ -8933,6 +9070,7 @@ Example:
     useDelayMelee: 1
     useDelayPsionic: 2
 
+```
 | 0
 |- style="background-color:#ddffdd;"
 | '''ai.fireChoiceIntelCoeff'''<br/>'''ai.fireChoiceAggroCoeff'''
@@ -8954,6 +9092,7 @@ Example:
 | '''ai.targetWeightThreatThreshold'''<br/>'''ai.targetWeightAsHostile'''<br/>'''ai.targetWeightAsHostileCivilians'''<br/>'''ai.targetWeightAsFriendly'''<br/>'''ai.targetWeightAsNeutral'''
 | More info: https://openxcom.org/forum/index.php?topic=6586.msg171202#msg171202
 
+```yaml
   ai:
     targetWeightThreatThreshold: 50
     targetWeightAsHostile: 100
@@ -8961,6 +9100,7 @@ Example:
     targetWeightAsFriendly: -200
     targetWeightAsNeutral: -100
 
+```
 | 50<br/>100<br/>50<br/>-200<br/>-100
 |}
 
@@ -9064,6 +9204,7 @@ OXCE: number of additional units in reinforcement waves for '''dQty''' and '''ex
 
 Example (with some vanilla values):
 
+```yaml
  difficultyCoefficientOverrides:
    monthlyRatingThresholds: [-900, -800, -700, -600, -500]   # vanilla points; please note that only NEGATIVE numbers are accepted here
    ufoFiringRateCoefficients: [100, 95, 90, 85, 80]          # percent of default... percentages instead of vanilla flat values
@@ -9072,6 +9213,7 @@ Example (with some vanilla values):
    retaliationBaseRegionOdds: [50, 56, 62, 68, 74]           # vanilla percentages
    aliensFacingCraftOdds: [0, 20, 40, 60, 80]                # vanilla percentages
 
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''difficultyBasedRetaliationDelay'''
@@ -9117,15 +9259,19 @@ More info: https://openxcom.org/forum/index.php/topic,11462.0.html
 | '''sellPriceCoefficient'''
 | Affects global sell prices. Defined in percent per difficulty level. Example:
 
+```yaml
   sellPriceCoefficient: [150, 100, 80, 60, 40]
 
+```
 | -
 |- style="background-color:#ddffdd;"
 | '''buyPriceCoefficient'''
 | Affects global buy prices. Defined in percent per difficulty level. Example:
 
+```yaml
   buyPriceCoefficient: [40, 60, 80, 100, 150]
 
+```
 | -
 |}
 
@@ -9386,15 +9532,18 @@ Some of these settings however are actually not user settings, but rather mod se
 
 All these fixed options are listed in ''"fixedUserOptions:"''. For example:
 
+```yaml
   fixedUserOptions:
     battleUFOExtenderAccuracy: true
     battleInstantGrenade: false
     allowPsiStrengthImprovement: false
 
+```
 Since OXCE v6.5.1, there is also a possibility to only recommend some settings... meaning the settings will be changed only once by a mod (when activated) and the user will still be able to change the settings manually.
 
 All these recommended options are listed in ''"recommendedUserOptions:"''. For example:
 
+```yaml
   recommendedUserOptions:
     oxceNightVisionColor: 2
     oxceManufactureScrollSpeed: 5
@@ -9402,6 +9551,7 @@ All these recommended options are listed in ''"recommendedUserOptions:"''. For e
     oxceResearchScrollSpeed: 1
     oxceResearchScrollSpeedWithCtrl: 5
 
+```
 Below is a list of possible options to fix, their default English names and possible values, grouped by category.
 * There are more options (than listed below) in each category, but they are real user settings, so we don't list them here.
 * The codes are the same as used in ''options.cfg'' configuration file.
