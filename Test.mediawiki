@@ -1,4 +1,4 @@
-
+<span style="font-size: 120%;">
 <div style="background:#ffdddd;">
 '''DID YOU KNOW?'''
 
@@ -74,6 +74,8 @@ Some guidelines:
     - override: STR_OLD_NAME  # check if this name was used already and update the given item, hard error if the item did not exist
     - update: STR_OPTIONAL    # check if this name was used already and update the given item, do nothing if the item did not exist
     - ignore: STR_TECHNICAL   # don't load this ruleset directly (for example because it's used only as a YAML anchor)
+
+</div>
 
 === metadata.yml ===
 
