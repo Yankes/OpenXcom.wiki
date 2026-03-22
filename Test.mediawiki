@@ -8584,12 +8584,17 @@ Note: since OXCE v7.15, the factor can be also a decimal number, not only an int
 
 ```yaml
   gameOver:
-    loseMoney: loseGame   # cutscene ID that should be played when
-                          #   the player loses due to poor economy management
-    loseRating: loseGame  # cutscene ID that should be played when
-                          #   the player loses due to poor rating
-    loseDefeat: loseGame  # cutscene ID that should be played when
-                          #   the player loses the last base
+    # cutscene ID that should be played when
+    # the player loses due to poor economy management
+    loseMoney: loseGame
+  
+    # cutscene ID that should be played when
+    # the player loses due to poor rating
+    loseRating: loseGame
+  
+    # cutscene ID that should be played when
+    # the player loses the last base
+    loseDefeat: loseGame
 ```
 | <=
 |}
@@ -8771,11 +8776,16 @@ More info: https://openxcom.org/forum/index.php/topic,10195.msg143054.html#msg14
 
 ```yaml
   ufoTractorBeamSizeModifiers:
-    - 400 # very small, tractor beams are 400% or 4x as effective
+    # very small, tractor beams are 400%
+    # or 4x as effective
+    - 400
     - 200
     - 100
     - 50
-    - 25 # very large, tractor beams are 25% or 1/4x as effective
+  
+    # very large, tractor beams are 25%
+    # or 1/4x as effective
+    - 25
 
 ```
 | [400, 200, 100, 50, 25]
@@ -9230,13 +9240,16 @@ Example (with some vanilla values):
 
 ```yaml
   difficultyCoefficientOverrides:
-    # vanilla points; please note that only NEGATIVE numbers are accepted here
+    # vanilla points; please note that
+    # only NEGATIVE numbers are accepted here
     monthlyRatingThresholds: [-900, -800, -700, -600, -500]
   
-    # percent of default... percentages instead of vanilla flat values
+    # percent of default... percentages
+    # instead of vanilla flat values
     ufoFiringRateCoefficients: [100, 95, 90, 85, 80]
   
-    # percent of default... percentages instead of vanilla flat values
+    # percent of default... percentages
+    # instead of vanilla flat values
     ufoEscapeCountdownCoefficients: [100, 95, 90, 85, 80]
   
     # vanilla percentages
