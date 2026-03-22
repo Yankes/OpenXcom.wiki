@@ -1,4 +1,4 @@
-<div style="font-size: 60%">
+<div style="font-size: 50%">
 <div style="background:#ffdddd;">
 '''DID YOU KNOW?'''
 
@@ -9627,5 +9627,4 @@ The syntax of the scripting language and a detailed description of the capabilit
 If you're interested, please seek help on the OXCE forum: https://openxcom.org/forum/index.php/board,39.0.html
 </div>
 
-[[Category:OpenXcom]]
 </div>
