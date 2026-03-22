@@ -22,7 +22,7 @@ Some guidelines:
 * All file paths are case insensitive, but IDs (such as string IDs, music names, or cutscene names) are case sensitive.  In general, though, if it works on one operating system, it will work on all operating systems.
 * Items are ordered as they come in the ruleset. To override this, you can specify a '''listOrder''' attribute. You can find the default listOrders in [[Ruleset List Order (OpenXcom)|Ruleset List Order]].
 * The YAML parser ''yaml-cpp'' used by OXC and OXCE doesn't support the '''<<:''' operator (see https://support.atlassian.com/bitbucket-cloud/docs/yaml-anchors/). OXCE therefore implemented its own support for the same/similar functionality. It allows you to copy YAML code using anchors and override some of the copied values. OXCE allows this for almost all types of rulesets, via the '''refNode''' attribute. Below is an example for creating a new Laser Sniper Rifle item from an existing Laser Rifle item:
-
+```yaml
   items:
     - &STR_LASER_RIFLE           # Let's mark laser rifle info with an anchor
       type: STR_LASER_RIFLE
@@ -37,9 +37,9 @@ Some guidelines:
       bigSprite: xxx             # And now let's give it a new sprite,
       accuracyAimed: 160         # increase aimed shot accuracy
       tuAuto: 0                  # and disable auto shot.
-
+```
 *  OXCE allows changing how lists are overriden in sub-mods using YAML tags:
-
+```yaml
   #base mod:
   items:
     - type: STR_WEAPON
@@ -58,10 +58,10 @@ Some guidelines:
     - type: STR_WEAPON
       compatibleAmmo: !remove   #now `STR_WEAPON` will have ammo list equal to `[STR_AMMO_1, STR_AMMO_3]`
         - STR_AMMO_2
-
+```
 
 *  Another feature (added in OXCE v7.9) allows modders to better control how rulesets are overridden between mods and submods:
-
+```yaml
   items: !info                # this tag can be used to check if a given ruleset supports the new features
     - type: STR_RANDOM        # from OXC, this was effectively split into `update:` and `new:` to make modder's intention clearer
     - delete: STR_X           # from OXC
@@ -69,7 +69,7 @@ Some guidelines:
     - override: STR_OLD_NAME  # check if this name was used already and update the given item, hard error if the item did not exist
     - update: STR_OPTIONAL    # check if this name was used already and update the given item, do nothing if the item did not exist
     - ignore: STR_TECHNICAL   # don't load this ruleset directly (for example because it's used only as a YAML anchor)
-
+```
 
 === metadata.yml ===
 
