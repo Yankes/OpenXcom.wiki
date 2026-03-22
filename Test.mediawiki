@@ -33,7 +33,8 @@ Some guidelines:
   # a million other attributes...
   #
     - type: STR_LASER_SNIPER_RIFLE
-      refNode: *STR_LASER_RIFLE  # First, let's copy everything from the STR_LASER_RIFLE anchor. Please note this is NOT inheritance, just a glorified copy-paste.
+      refNode: *STR_LASER_RIFLE  # First, let's copy everything from the STR_LASER_RIFLE anchor.
+                                 # Please note this is NOT inheritance, just a glorified copy-paste.
       bigSprite: xxx             # And now let's give it a new sprite,
       accuracyAimed: 160         # increase aimed shot accuracy
       tuAuto: 0                  # and disable auto shot.
@@ -43,20 +44,24 @@ Some guidelines:
   #base mod:
   items:
     - type: STR_WEAPON
-      compatibleAmmo: !info     #this tag does not change anything, but when used it will show (in the log file) if the list supports this functionality or not
+      compatibleAmmo: !info     # this tag does not change anything,
+                                # but when used it will show (in the log file)
+                                # if the list supports this functionality or not
         - STR_AMMO_1
         - STR_AMMO_2
   
   #sub-mod
   items:
     - type: STR_WEAPON
-      compatibleAmmo: !add      #now `STR_WEAPON` will have ammo list equal to `[STR_AMMO_1, STR_AMMO_2, STR_AMMO_3]`
+      compatibleAmmo: !add      # now `STR_WEAPON` will have ammo list equal to
+                                # `[STR_AMMO_1, STR_AMMO_2, STR_AMMO_3]`
         - STR_AMMO_3
   
   #another sub-mod
   items:
     - type: STR_WEAPON
-      compatibleAmmo: !remove   #now `STR_WEAPON` will have ammo list equal to `[STR_AMMO_1, STR_AMMO_3]`
+      compatibleAmmo: !remove   # now `STR_WEAPON` will have ammo list equal to
+                                # `[STR_AMMO_1, STR_AMMO_3]`
         - STR_AMMO_2
 ```
 
@@ -564,7 +569,8 @@ Example:
  # Wrong crossing:
  [350, 8, 20, 30]
  # Correct crossing:
- [350, 368, 20, 30]  # 368 (=8+360) also represents 8 degrees, and satisfies the ''lon2 >= lon1'' condition
+ [350, 368, 20, 30]  # 368 (=8+360) also represents 8 degrees,
+                     # and satisfies the ''lon2 >= lon1'' condition
 
 ```
 | -
@@ -2141,7 +2147,8 @@ Example 1:
       arcing: false
     confSnap:
       shots: 2
-      followProjectiles: false   # the camera stays still while shooting (prevents minigun seizures)
+      followProjectiles: false    # the camera stays still while shooting
+                                  # (prevents minigun seizures)
       name: STR_DOUBLE_SNAP_SHOT
       ammoSlot: 0
       arcing: false
@@ -2314,7 +2321,8 @@ More info: https://openxcom.org/forum/index.php/topic,4230.0.html
 | How much mana experience points does the weapon provide. Since OXCE v6.6, this attribute also works on psi-amps (also on unsuccessful attempts).
 
 ```yaml
-  manaExperience: 250    # this means 2 points + 50% chance for a 3rd point (on every hit on hostile unit)
+  manaExperience: 250   # this means 2 points + 50% chance
+                        # for a 3rd point (on every hit on hostile unit)
 ```
 | 0
 |-
@@ -3522,7 +3530,9 @@ Example:
     - type: STR_RIFLE
       pos:
         - [6, 2, 0]
-      ammoDef: [ [STR_RIFLE_CLIP, 0] ]  # list of loaded ammo with quantity (quantity 0 = maximum), example: [[type1, qty1],[type2, qty2],[type3, qty3],[type4, qty4]]
+      ammoDef: [ [STR_RIFLE_CLIP, 0] ]  # list of loaded ammo with quantity
+                            # (quantity 0 = maximum),
+                            # example: [[type1, qty1],[type2, qty2],[type3, qty3],[type4, qty4]]
     - type: STR_GRENADE
       pos:
         - [7, 2, 0]
@@ -5381,7 +5391,8 @@ Example:
     - type: STR_MEDAL_ALIENS_KILLED
       description: STR_MEDAL_ALIENS_KILLED_DESCRIPTION
       sprite: 1
-      soldierBonusTypes: [STR_KILL1, STR_KILL2, STR_KILL3, STR_KILL4]           # various bonuses for various decoration levels
+      soldierBonusTypes: [STR_KILL1, STR_KILL2, STR_KILL3, STR_KILL4]
+                      # various bonuses for various decoration levels
       criteria:
         killsWithCriteriaCareer: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
       killCriteria:
