@@ -8,7 +8,7 @@ OpenXcom (and also OpenXcom Extended) have a ruleset syntax validation and auto-
 
 A reference of the customizable values of everything in a [[Rulesets (OpenXcom)|ruleset]], according to the latest OpenXcom nightly.
 * '''Last dev update''': 29th December 2025, by Meridian
-* '''Synchronized with''': OpenXcom v1.0 (2025-12-07 nightly build) <span style="background:#ddffdd;">and OpenXcom Extended v8.5 (2025-12-14)</span>
+* '''Synchronized with''': OpenXcom v1.0 (2025-12-07 nightly build) and OpenXcom Extended v8.5 (2025-12-14)
 
 '''IMPORTANT''': The OpenXcom Extended (OXCE) ruleset is highlighted using '''light green background''', just like the one used in this disclaimer. Anything marked green does not work with OpenXcom (OXC).
 
@@ -21,7 +21,7 @@ Some guidelines:
 * Money amounts (prices, costs, etc.) are represented in dollars.
 * All file paths are case insensitive, but IDs (such as string IDs, music names, or cutscene names) are case sensitive.  In general, though, if it works on one operating system, it will work on all operating systems.
 * Items are ordered as they come in the ruleset. To override this, you can specify a '''listOrder''' attribute. You can find the default listOrders in [[Ruleset List Order (OpenXcom)|Ruleset List Order]].
-* <span style="background:#ddffdd;">The YAML parser ''yaml-cpp'' used by OXC and OXCE doesn't support the '''<<:''' operator (see https://support.atlassian.com/bitbucket-cloud/docs/yaml-anchors/). OXCE therefore implemented its own support for the same/similar functionality. It allows you to copy YAML code using anchors and override some of the copied values. OXCE allows this for almost all types of rulesets, via the '''refNode''' attribute. Below is an example for creating a new Laser Sniper Rifle item from an existing Laser Rifle item:</span>
+* The YAML parser ''yaml-cpp'' used by OXC and OXCE doesn't support the '''<<:''' operator (see https://support.atlassian.com/bitbucket-cloud/docs/yaml-anchors/). OXCE therefore implemented its own support for the same/similar functionality. It allows you to copy YAML code using anchors and override some of the copied values. OXCE allows this for almost all types of rulesets, via the '''refNode''' attribute. Below is an example for creating a new Laser Sniper Rifle item from an existing Laser Rifle item:
 
   items:
     - &STR_LASER_RIFLE           # Let's mark laser rifle info with an anchor
@@ -38,7 +38,7 @@ Some guidelines:
       accuracyAimed: 160         # increase aimed shot accuracy
       tuAuto: 0                  # and disable auto shot.
 
-* <span style="background:#ddffdd;"> OXCE allows changing how lists are overriden in sub-mods using YAML tags:</span>
+*  OXCE allows changing how lists are overriden in sub-mods using YAML tags:
 
   #base mod:
   items:
@@ -60,7 +60,7 @@ Some guidelines:
         - STR_AMMO_2
 
 
-* <span style="background:#ddffdd;"> Another feature (added in OXCE v7.9) allows modders to better control how rulesets are overridden between mods and submods:</span>
+*  Another feature (added in OXCE v7.9) allows modders to better control how rulesets are overridden between mods and submods:
 
   items: !info                # this tag can be used to check if a given ruleset supports the new features
     - type: STR_RANDOM        # from OXC, this was effectively split into `update:` and `new:` to make modder's intention clearer
@@ -214,8 +214,8 @@ If a mod contains more than one type of soldiers, this can also be specified wit
 
 OpenXcom uses the same format to define a starting base as for saving/loading a real base (except for '''randomSoldiers''' attribute).
 That means you can also define various other parameters in your mod, for example:
-* <span style="background:#ddffdd;">predefined location (longitude and latitude in radians)</span>
-* <span style="background:#ddffdd;">predefined name</span>
+* predefined location (longitude and latitude in radians)
+* predefined name
 * predefined soldiers (if you don't like to start with randomly generated ones, but like it a bit more RPG)
 * transfers that arrive at specified times (you could control various game events/progression with these items)
 * base detected by aliens flag (which would allow you for example to start the campaign with an early scripted base defense mission)
@@ -949,7 +949,7 @@ Note: if not modded, sprite id 1 is used (=vanilla craft marker)
 | '''weapons'''
 | Amount of craft weapons this craft can equip. The UI can only display a max of 2 weapons.
 
-<span style="background:#ddffdd;">In OXCE, you can have up to '''4 weapons''' (or other accessories)</span>
+In OXCE, you can have up to '''4 weapons''' (or other accessories)
 | 0
 |- style="background-color:#ddffdd;"
 | '''weaponTypes'''
@@ -989,7 +989,7 @@ Example: [0, [0, 1], [2,3], [0,2,4]]
 | '''vehicles'''
 | Amount of vehicles this craft can carry.
 
-<span style="background:#ddffdd;">Note: in OXCE, it's the amount of vehicles '''and''' 2x2 soldiers. In OXCE, it can also have a value of -1, which means unlimited. Since OXCE v7.10, value -1 is '''not''' supported anymore.</span>
+Note: in OXCE, it's the amount of vehicles '''and''' 2x2 soldiers. In OXCE, it can also have a value of -1, which means unlimited. Since OXCE v7.10, value -1 is '''not''' supported anymore.
 | 0
 |- style="background-color:#ddffdd;"
 | '''maxHWPUnitsLimit'''
@@ -1166,7 +1166,7 @@ More info: https://openxcom.org/forum/index.php/topic,10370.msg144057.html#msg14
 | '''maxItems'''
 | Amount of items this craft can carry.
 
-<span style="background:#ddffdd;">'''Note:''' In OXCE, the default for a craft is 999999.</span>
+'''Note:''' In OXCE, the default for a craft is 999999.
 | 0
 |- style="background-color:#ddffdd;"
 | '''shieldRechargedAtBase'''
@@ -1184,7 +1184,7 @@ More info: https://openxcom.org/forum/index.php?topic=12377.0
 
 The following attributes define so called "craft stats". They are listed in a separate table, just for convenience... but are still part of the Craft ruleset.
 
-<span style="background:#ddffdd;">'''Note:''' In OXCE, all these stats are dynamic, i.e. can be modified by equipping craft weapons/accessories.</span>
+'''Note:''' In OXCE, all these stats are dynamic, i.e. can be modified by equipping craft weapons/accessories.
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -1647,11 +1647,11 @@ instead of
 | -
 |-
 | '''fireSound'''
-| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon/ammo is fired, with ammo's value overriding weapon's. <span style="background:#ddffdd;">In OXCE, can be a list with multiple options.</span>
+| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon/ammo is fired, with ammo's value overriding weapon's. In OXCE, can be a list with multiple options.
 | -1
 |-
 | '''hitSound'''
-| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon hits a target. <span style="background:#ddffdd;">In OXCE, can be a list with multiple options.</span>
+| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon hits a target. In OXCE, can be a list with multiple options.
 | -1
 |- style="background-color:#ddffdd;"
 | '''psiSound'''
@@ -1667,11 +1667,11 @@ instead of
 | -
 |-
 | '''meleeSound'''
-| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon attacks a target with melee. <span style="background:#ddffdd;">In OXCE, can be a list with multiple options.</span>
+| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon attacks a target with melee. In OXCE, can be a list with multiple options.
 | 39
 |-
 | '''meleeHitSound'''
-| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon hits a target with melee. <span style="background:#ddffdd;">In OXCE, can be a list with multiple options.</span>
+| Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this weapon hits a target with melee. In OXCE, can be a list with multiple options.
 | -1
 |- style="background-color:#ddffdd;"
 | '''meleeMissSound'''
@@ -1679,7 +1679,7 @@ instead of
 | -
 |-
 | '''hitAnimation'''
-| Sprite ID from [[SMOKE.PCK]] used to draw the weapon's "hit explosion". <span style="background:#ddffdd;">In OXCE, it applies also to Use action of psi weapons.</span>
+| Sprite ID from [[SMOKE.PCK]] used to draw the weapon's "hit explosion". In OXCE, it applies also to Use action of psi weapons.
 '''NOTE''': Do not define this value for melee/psi weapons, they use [[HIT.PCK]] and therefore meleeAnimation instead.
 
 '''NOTE''': Explosive style weapons (Damage type: smoke, incendiary, stun, & High Explosive) use [[X1.PCK]] and should always be set to the first ''above water'' sprite (spriteID for UFO, spriteID + 8 for TFTD). TFTD spritesheet should start with 8 underwater images, followed by 8 above water images. 
@@ -1796,13 +1796,13 @@ Note: this can be used for example when the weapon is mostly scripted and the da
 * 9 - Smoke
 Notes:
 * A damage type other than 0-9 will do nothing in OpenXcom.
-* <span style="background:#ddffdd;">In OXCE, there are '''10 more damage types''' (10-19), which have same default settings as AP/Laser/Plasma/Acid damage types in OpenXcom.</span>
+* In OXCE, there are '''10 more damage types''' (10-19), which have same default settings as AP/Laser/Plasma/Acid damage types in OpenXcom.
 | 0
 |-
 | '''blastRadius'''
 | Size of the projectile explosions. 0 for no explosion. -1 to automatically calculate based on weapon power and damage type (actual '''blastRadius''' currently is capped due [[Explosions#Playing_With_Fire|Explosion calculations]]).
 
-<span style="background:#ddffdd;">Note: blastRadius is deprecated in OXCE. Use '''damageAlter.FixRadius''' instead. If both are specified, FixRadius is taken.</span>
+Note: blastRadius is deprecated in OXCE. Use '''damageAlter.FixRadius''' instead. If both are specified, FixRadius is taken.
 | -1
 |- style="background-color:#ddffdd;"
 | '''damageAlter'''
@@ -1843,7 +1843,7 @@ Damage override has many attributes, which are all described in [[#Item Damage T
 | '''strengthApplied'''
 | Add the attacking unit's strength to this weapon's damage.
 
-<span style="background:#ddffdd;">Note: strengthApplied is deprecated in OXCE. Use '''damageBonus''' instead, which is also more configurable. If both are specified, damageBonus is taken.</span>
+Note: strengthApplied is deprecated in OXCE. Use '''damageBonus''' instead, which is also more configurable. If both are specified, damageBonus is taken.
 | false
 |- style="background-color:#ddffdd;"
 | '''damageBonus'''
@@ -1883,7 +1883,7 @@ In the second example the power bonus is "0% of firing accuracy plus 1% of firin
 | '''accuracyAimed'''<br/>'''accuracySnap'''<br/>'''accuracyAuto'''<br/>'''accuracyMelee'''
 | The base accuracy (in percent) applied to a soldier's [[Firing Accuracy]] when firing an Aimed/Snap/Auto shot or doing a Melee attack.
 
-<span style="background:#ddffdd;">Note: in OXCE, it doesn't need to be applied only to firing accuracy, a combination of many other attributes can be used instead, see '''accuracyMultiplier''' and '''meleeMultiplier'''.</span>
+Note: in OXCE, it doesn't need to be applied only to firing accuracy, a combination of many other attributes can be used instead, see '''accuracyMultiplier''' and '''meleeMultiplier'''.
 | 0<br/>0<br/>0<br/>0
 |- style="background-color:#ddffdd;"
 | '''accuracyPanic'''<br/>'''accuracyMindControl'''<br/>'''accuracyUse'''
@@ -1917,7 +1917,7 @@ In the second example the power bonus is "0% of firing accuracy plus 1% of firin
 | '''skillApplied'''
 | Is melee accuracy skill applied to the accuracy of an attack made with this item? Only affects melee attacks.
 
-<span style="background:#ddffdd;">Note: skillApplied is deprecated in OXCE. Use '''meleeMultiplier''' instead, which is also more configurable. If both are specified, meleeMultiplier is taken.</span>
+Note: skillApplied is deprecated in OXCE. Use '''meleeMultiplier''' instead, which is also more configurable. If both are specified, meleeMultiplier is taken.
 | true
 |- style="background-color:#ddffdd;"
 | '''accuracyMultiplier'''
@@ -2297,7 +2297,7 @@ More info: https://openxcom.org/forum/index.php/topic,4830.msg69933.html#msg6993
 | '''specialType'''
 | MCD value in map files to which this item corresponds for mission recovery.
 
-<span style="background:#ddffdd;">Note: in OXCE, '''specialType''' >= 200 are reserved for death traps, so please don't use them. More info: https://openxcom.org/forum/index.php/topic,7671.msg132978.html#msg132978</span>
+Note: in OXCE, '''specialType''' >= 200 are reserved for death traps, so please don't use them. More info: https://openxcom.org/forum/index.php/topic,7671.msg132978.html#msg132978
 | -1
 |- style="background-color:#ddffdd;"
 | '''recoveryDividers'''
@@ -2692,7 +2692,7 @@ Note: Mind-controlling friendlies is never possible, hardcoded. Panicking friend
 
 === Item Categories ===
 
-<span style="background:#ddffdd;">Defines some extra behavior (and list order) of item categories, listed in ''"itemCategories:"''.</span>
+Defines some extra behavior (and list order) of item categories, listed in ''"itemCategories:"''.
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -2724,7 +2724,7 @@ More info here: https://openxcom.org/forum/index.php?topic=7868.msg161832#msg161
 
 === Weapon Sets ===
 
-<span style="background:#ddffdd;">Defines sets of items/weapons, listed in ''"weaponSets:"''. More info here: https://openxcom.org/forum/index.php?topic=12065.0</span>
+Defines sets of items/weapons, listed in ''"weaponSets:"''. More info here: https://openxcom.org/forum/index.php?topic=12065.0
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -2744,7 +2744,7 @@ Note: currently only used within '''weightedBuiltInWeaponSets'''.
 
 === Item Damage Types ===
 
-<span style="background:#ddffdd;">These are the sub-attributes you can use within attributes '''damageAlter''' and '''meleeAlter'''. Listed separately for convenience.</span>
+These are the sub-attributes you can use within attributes '''damageAlter''' and '''meleeAlter'''. Listed separately for convenience.
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -3189,7 +3189,7 @@ You can use this to make the same type of UFO have different [[#UFO Stats|stats]
 
 The following attributes define so called "ufo stats". They are listed in a separate table, just for convenience... but are still part of the UFO ruleset.
 
-<span style="background:#ddffdd;">'''Note:''' In OXCE, all these stats are dynamic, i.e. can depend on the alien race piloting the UFOs.</span>
+'''Note:''' In OXCE, all these stats are dynamic, i.e. can depend on the alien race piloting the UFOs.
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -3841,7 +3841,7 @@ Note: Explodes on Death refers to when the unit is collapsing. This can be eithe
 | '''specialWeapon'''
 | Alternative method of defining a melee/psi weapon for aliens (and civilians); instead of defining it on the unit itself.
 
-<span style="background:#ddffdd;">Note: in OXCE, this can be used also for Soldiers. It can be any type of weapon (not only melee/psi) and does not block the inventory. Instead it is accessed via a special icon.</span>
+Note: in OXCE, this can be used also for Soldiers. It can be any type of weapon (not only melee/psi) and does not block the inventory. Instead it is accessed via a special icon.
 | -
 |- style="background-color:#ddffdd;"
 | '''builtInWeapons'''
@@ -5546,9 +5546,9 @@ Tip: set for example 50% for cannon fodder and 300% for VIPs.
 |-
 | '''aggroSound'''
 | Sound ID from [[#Extra_Sounds|BATTLE.CAT]] played when this unit aggros.
-<span style="background:#ddffdd;">
+
 In OXCE, a list of sound IDs can be used too, the game then chooses one randomly each time.
-</span>
+
 | -1
 |-
 | '''moveSound'''
@@ -6013,7 +6013,7 @@ More info: https://openxcom.org/forum/index.php/topic,9051.0.html
 * 0 = Lose
 * 1 = Abort
 * 2 = Win
-* <span style="background:#ddffdd;">3 = Win + all enemies surrender</span>
+* 3 = Win + all enemies surrender
 | 0
 |-
 | '''escapeType'''
@@ -6045,7 +6045,7 @@ Notes:
 ** 0 (default) = forces a Loss, meaning that the player loses everything if the mission isn't completed by the time the turn limit is reached. All units are declared dead or MIA when the game ends. This is ideal for bomb defusal type missions.
 ** 1 = forces a Abort, this is almost the same as above, with the exception that there must be at least 1 soldier on an exit-only area (like the green room on the 1st stage of Cydonia) to win at the end of the turn limit. This setting is better used for multi-stage missions where you'll need to bring at least 1 soldier to the next stage.
 ** 2 = forces a Win, where if you have at least 1 live unit at the end of the turn limit you'll win the mission, regardless of where the soldiers are. This is meant for Survival scenarios.
-** <span style="background:#ddffdd;">3 = forces a Win, same way as in option 2, but additionally all remaining enemies surrender.</span>
+** 3 = forces a Win, same way as in option 2, but additionally all remaining enemies surrender.
 ** Regardless of the setting, the player can always still win by eliminating all alien units before the turn limit, or fail the mission by losing all units. 
 * cheatTurn allows to define the turn where the AI becomes aware of all your units (default is 20) for individual missions. Once this turn is reached the aliens will be forced to go into attack mode and engage your units. This is effectively a cheat for the AI which was present on the original game.
 
@@ -6759,10 +6759,10 @@ Defines an article in the in-game [[UFOpaedia]], listed in ''"ufopaedia:"''.
 * 15 = TFTD [[Armour (TFTD)|Armour]]
 * 16 = TFTD [[Base Facilities (TFTD)|Base Facilities]]
 * 17 = TFTD [[Alien Subs]]
-* <span style="background:#ddffdd;">18 = Player Units (Soldiers), OXCE only: https://openxcom.org/forum/index.php?msg=174672</span>
-* <span style="background:#ddffdd;">19 = AI Units (Aliens/Civilians) and Player Units (HWPs and Summons), OXCE only: https://openxcom.org/forum/index.php?msg=174746</span>
+* 18 = Player Units (Soldiers), OXCE only: https://openxcom.org/forum/index.php?msg=174672
+* 19 = AI Units (Aliens/Civilians) and Player Units (HWPs and Summons), OXCE only: https://openxcom.org/forum/index.php?msg=174746
 
-<span style="background:#ddffdd;">In OXCE, the TFTD-style articles can also be used in UFO-based mods.</span>
+In OXCE, the TFTD-style articles can also be used in UFO-based mods.
 | ''required''
 |-
 | '''section'''
@@ -6775,8 +6775,8 @@ Defines an article in the in-game [[UFOpaedia]], listed in ''"ufopaedia:"''.
 |-
 | '''requires'''
 | List of [[#Research|topics]] (string IDs) that must be researched to unlock this article. If none are specified, this article is unlocked from the start.
-<span style="background:#ddffdd;">If using lootable weapons ('alien' weapons that can be used without research) needing a research to fully unlock, make sure to define it on both the weapon and ammo.
-Otherwise the damage reading is visible on the inventory screen using [ALT] on a clip. </span>
+If using lootable weapons ('alien' weapons that can be used without research) needing a research to fully unlock, make sure to define it on both the weapon and ammo.
+Otherwise the damage reading is visible on the inventory screen using [ALT] on a clip. 
 | -
 |- style="background-color:#ddffdd;"
 | '''disabledBy'''
@@ -6794,7 +6794,7 @@ In OXCE:
 | '''text'''
 | String ID of the description displayed on this article.
 
-<span style="background:#ddffdd;">In OXCE, you can use the {ALT} keyword to switch between primary and secondary color.</span>
+In OXCE, you can use the {ALT} keyword to switch between primary and secondary color.
 | -
 |- style="background-color:#ddffdd;"
 | '''align_bottom'''
@@ -6808,7 +6808,7 @@ In OXCE:
 | '''rect_stats'''
 | Rectangle ('''x''', '''y''', '''width''', '''height''') of the stats text on the screen, only applicable to ''Craft'' articles.
 
-<span style="background:#ddffdd;">In OXCE, it is also applicable to ''Soldier types'' and ''Unit types'' articles.</span>
+In OXCE, it is also applicable to ''Soldier types'' and ''Unit types'' articles.
 
 Example:
 
@@ -6838,7 +6838,7 @@ Example:
 | '''rect_text'''
 | Rectangle ('''x''', '''y''', '''width''', '''height''') of the description text on the screen, only applicable to ''Craft'' articles. Defined in the same way as "rect_stats".
 
-<span style="background:#ddffdd;">In OXCE, it is also applicable to ''TextImage'', ''Soldier types'' and ''Unit types'' articles.</span>
+In OXCE, it is also applicable to ''TextImage'', ''Soldier types'' and ''Unit types'' articles.
 | -
 |-
 | '''weapon'''
@@ -6973,7 +6973,7 @@ Defines an [[Alien Missions|alien mission]] carried out by UFOs on the Geoscape,
 * 3 = mission site (terror etc)
 * 4 = retaliation
 * 5 = supply
-* <span style="background:#ddffdd;">6 = instant xcom base defense:</span> https://openxcom.org/forum/index.php/topic,10808.0.html
+* 6 = instant xcom base defense: https://openxcom.org/forum/index.php/topic,10808.0.html
 | 0
 |- style="background-color:#ddffdd;"
 | '''showAlienBase'''
@@ -8894,7 +8894,7 @@ Used to prevent AI making shots that are unlikely to hit, which only makes them 
 |-
 | '''turnAIUseBlaster'''
 | OXC: Defines a turn, from which the aliens are allowed to use any AoE weapons (blaster launcher, small launcher, etc.).
-<span style="background:#ddffdd;">OXCE: Defines a turn, from which the aliens are allowed to use waypoint-based weapons.</span>
+OXCE: Defines a turn, from which the aliens are allowed to use waypoint-based weapons.
 | 3
 |- style="background-color:#ddffdd;"
 | '''ai.useDelayBlaster'''
@@ -9032,7 +9032,7 @@ If there is still a unit that is not powerless, bug hunt won't be activated.
 
 Note: affects all difficulty levels, not just Superhuman difficulty.
 
-<span style="background:#ddffdd;">OXCE: number of additional units in reinforcement waves for '''dQty''' and '''extraQty''' is still random.</span>
+OXCE: number of additional units in reinforcement waves for '''dQty''' and '''extraQty''' is still random.
 | false
 |-
 | '''difficultyCoefficient'''
