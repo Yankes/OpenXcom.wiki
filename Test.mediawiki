@@ -1,4 +1,3 @@
-<div style="background:#ffdddd;">
 '''DID YOU KNOW?'''
 
 OpenXcom (and also OpenXcom Extended) have a ruleset syntax validation and auto-completion tool (a plugin for VSCode), which automatically finds and highlights all your syntax errors.
@@ -6,15 +5,12 @@ OpenXcom (and also OpenXcom Extended) have a ruleset syntax validation and auto-
 '''More info''': https://openxcom.org/forum/index.php/topic,6552.0.html
 
 '''Give it a try!'''
-</div>
 
 A reference of the customizable values of everything in a [[Rulesets (OpenXcom)|ruleset]], according to the latest OpenXcom nightly.
 * '''Last dev update''': 29th December 2025, by Meridian
 * '''Synchronized with''': OpenXcom v1.0 (2025-12-07 nightly build) <span style="background:#ddffdd;">and OpenXcom Extended v8.5 (2025-12-14)</span>
 
-<div style="background:#ddffdd;">
 '''IMPORTANT''': The OpenXcom Extended (OXCE) ruleset is highlighted using '''light green background''', just like the one used in this disclaimer. Anything marked green does not work with OpenXcom (OXC).
-</div>
 
 Some guidelines:
 * If a value is omitted from the ruleset, the default is used. You cannot omit ''required'' values.
@@ -74,7 +70,6 @@ Some guidelines:
     - update: STR_OPTIONAL    # check if this name was used already and update the given item, do nothing if the item did not exist
     - ignore: STR_TECHNICAL   # don't load this ruleset directly (for example because it's used only as a YAML anchor)
 
-</div>
 
 === metadata.yml ===
 
@@ -172,7 +167,7 @@ One file (per mod) selected by '''metadata.yml''', all such files are loaded bef
 
 Defines the content of the base at the start of game.
 
-<div style="background:#ddffdd;">In OXCE, you can optionally define different starting bases for each game difficulty using the following top-level names:
+In OXCE, you can optionally define different starting bases for each game difficulty using the following top-level names:
 * startingBaseBeginner
 * startingBaseExperienced
 * startingBaseVeteran
@@ -182,7 +177,6 @@ Defines the content of the base at the start of game.
 If you don't define some of them, the default starting base will be used instead of the missing ones.
 
 The default starting base will also be used for New Battle screen.
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -425,8 +419,7 @@ More info: https://openxcom.org/forum/index.php?topic=12439.0
 
 Defines one of the [[Country Funding (EU)|funding nations]], listed in ''"countries:"''. They're used for activity graphs and player scoring.
 
-<div style="background:#ddffdd;">In OXCE, the same kind of ruleset can be used to define "extra globe labels" so that you can label continents, or anything else on non-Earth globes (e.g. Moon, Mars, Dune, etc.). Of course, nothing is stopping you from using this on the Earth globe too. Listed under its own top-level category ''"extraGlobeLabels:"''.
-</div>
+In OXCE, the same kind of ruleset can be used to define "extra globe labels" so that you can label continents, or anything else on non-Earth globes (e.g. Moon, Mars, Dune, etc.). Of course, nothing is stopping you from using this on the Earth globe too. Listed under its own top-level category ''"extraGlobeLabels:"''.
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -1742,8 +1735,7 @@ Defaults are:
 | -1
 |}
 
-<div style="background:#ddffdd;">It can be pretty confusing, which sound/animation is played when... so here's an attempt to illustrate what happens. For each combination of "event" and "type of attack", there are multiple variables... the first variable that is not empty is used.
-</div>
+It can be pretty confusing, which sound/animation is played when... so here's an attempt to illustrate what happens. For each combination of "event" and "type of attack", there are multiple variables... the first variable that is not empty is used.
 
 {| class="wikitable"
 !  !! Bullets (non-explosive) !! Melee weapon (or gun-butt) !! Psi weapon (panic/MC) !! Psi weapon (Use)
@@ -2957,7 +2949,7 @@ Example 2: Power = 100. Primary damage rolled = for example 140. ToArmorPre = 0.
 | -1
 |}
 
-<div style="background:#ddffdd;">'''IMPORTANT''': The defaults above are the generic defaults. For each damage type, there are also specific defaults that emulate the vanilla hardcoded damage types. For modding purposes, the specific defaults are relevant (they override the generic ones). Below is the summary of the specific defaults.</div>
+'''IMPORTANT''': The defaults above are the generic defaults. For each damage type, there are also specific defaults that emulate the vanilla hardcoded damage types. For modding purposes, the specific defaults are relevant (they override the generic ones). Below is the summary of the specific defaults.
 
 {| class="wikitable" width="100%"
 !  !! DT_NONE !! DT_AP !! DT_IN !! DT_HE !! DT_LASER !! DT_PLASMA !! DT_STUN !! DT_MELEE !! DT_ACID !! DT_SMOKE !! DT_10 ... DT_19
@@ -3488,14 +3480,14 @@ More info: https://openxcom.org/forum/index.php?topic=12597.msg171356#msg171356
 
 ==== MCD Patches ====
 
-<div style="background:#ffdddd;">
+
 '''DISCLAIMER'''
 
 MCD Patches are '''NOT''' meant for mods and modders!
 * they don't offer any advantages over direct MCD manipulation; but suffer several disadvantages
 
 '''Recommendation from OXC and OXCE devs:''' Modders should modify MCD files directly.
-</div>
+
 
 Redefines specific values of MCD files (including tile armor, HEBlock, TUWalk, etc.). The numbers after the #-symbol are representive to the offsets of the [[MCD|MCD files]]
 
@@ -3573,14 +3565,13 @@ Redefines specific values of MCD files (including tile armor, HEBlock, TUWalk, e
 | -
 |}
 
-<div style="background:#ffdddd;">
+
 '''DISCLAIMER'''
 
 MCD Patches are '''NOT''' meant for mods and modders!
 * they don't offer any advantages over direct MCD manipulation; but suffer several disadvantages
 
 '''Recommendation from OXC and OXCE devs:''' Modders should modify MCD files directly.
-</div>
 
 Example:
 
@@ -4067,8 +4058,7 @@ More info: https://openxcom.org/forum/index.php/topic,7816.msg132821.html#msg132
 * Melee 
 * Acid 
 * Smoke
-<div style="background:#ddffdd;">In OXCE, there are 10 additional (nameless) damage types, which you can name and use for any purpose you like (e.g. create Electric damage, Freeze damage, EMP damage or whatever). You are also not forced to specify all 20 values if you are using less. If you for example only use 2 additional damage types, it is enough to specify only 12 (10 vanilla + 2 additional).
-</div>
+In OXCE, there are 10 additional (nameless) damage types, which you can name and use for any purpose you like (e.g. create Electric damage, Freeze damage, EMP damage or whatever). You are also not forced to specify all 20 values if you are using less. If you for example only use 2 additional damage types, it is enough to specify only 12 (10 vanilla + 2 additional).
 | 
 - 1.0<br>
 - 1.0<br>
@@ -4310,7 +4300,7 @@ Note: this and all attributes below are defined under parent attribute '''recove
 | 0
 |}
 
-<div style="background:#ddffdd;">Easiest way to explain how the formulaes are defined is using examples:
+Easiest way to explain how the formulaes are defined is using examples:
 
   armors:
     - type: STR_TEST_ARMOR_1
@@ -4342,7 +4332,6 @@ Possible keywords to use in the formulaes include:
 * energyRegen
 
 '''FIXME''': describe what each keyword means
-</div>
 
 === Player Units (Soldiers) ===
 
@@ -4608,7 +4597,7 @@ More info: https://openxcom.org/forum/index.php?topic=12431.0
 
 === Soldier Transformation ===
 
-<div style="background:#ddffdd;">Defines rules for soldier transformations, listed in ''"soldierTransformation:"''.
+Defines rules for soldier transformations, listed in ''"soldierTransformation:"''.
 
 Allows doing things like:
 * transforming soldiers into MECs
@@ -4617,7 +4606,6 @@ Allows doing things like:
 * and much more...
 
 '''More info''': https://openxcom.org/forum/index.php/topic,6331.0.html
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -4815,13 +4803,11 @@ Note: stats gained by "classic" transformations (i.e. those that are NOT bonuses
 
 === Soldier Bonuses ===
 
-<div style="background:#ddffdd;">
 Defines rules for soldier bonuses, listed in ''"soldierBonuses:"''.
 
 Bonuses can be manually awarded by the player via '''soldier transformations'''; or automatically awarded together with a '''soldier commendations/medals'''.
 
 '''More info''': https://openxcom.org/forum/index.php/topic,7405.0.html
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -4883,11 +4869,9 @@ Bonuses can be manually awarded by the player via '''soldier transformations''';
 
 === Soldier Skillls ===
 
-<div style="background:#ddffdd;">
 Defines rules for soldier skills, listed in ''"skills:"''.
 
 '''More info''': https://openxcom.org/forum/index.php/topic,7974.0.html
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -5302,7 +5286,6 @@ Example: If in a single mission the soldier healed wounds 3 times, applied stimu
 |-
 |}
 
-<div style="background:#ddffdd;">
 In OXCE, you can also use soldier commendations to assign soldier bonuses (see above).
 Bonuses are defined per decoration level.
 You don't need to define all decoration levels... if a soldier has a higher decoration level than defined, the highest available is used.
@@ -5322,7 +5305,6 @@ Example:
         -
           - [1, ["STATUS_DEAD", "FACTION_HOSTILE"]]
 
-</div>
 [[Criteria and KillCriteria Details]]
 
 === AI Units (Aliens/Civilians) ===
@@ -6109,13 +6091,9 @@ More info: https://openxcom.org/forum/index.php/topic,10304.0.html
 | '''percentageOutsideUfo'''
 | Percentage (0-100%) of aliens to spawn outside of the UFO (in UFO land/crash sites).
 
-<div style="background:#ddffdd;">
 Since OXCE 7.14, it can affect more deployments than just UFO landing/crash sites, see: '''forcePercentageOutsideUfo'''
-</div>
 
-<div style="background:#ddffdd;">
 For '''reinforcements''', this attribute is reused/misused to specify whether to spawn enemies (use value 0) or civilians (use any other value than 0).
-</div>
 | ''required''
 |-
 | '''itemSets'''
@@ -6177,9 +6155,8 @@ The following group of attributes is related to the ''"briefing:"'' section (use
 
 ==== Reinforcements Script ====
 
-<div style="background:#ddffdd;">The following group of attributes is related to the ''"reinforcements:"'' section (used, for instance, in ''"alienDeployments:"'').
+The following group of attributes is related to the ''"reinforcements:"'' section (used, for instance, in ''"alienDeployments:"'').
 Pay also attention to '''percentageOutsideUfo''' (see above [[#Deployment Data|Deployment Data]]).
-</div>
 {| class="wikitable" width="100%"
 ! width="150"| Value
 ! width="*"  | Description
@@ -6287,10 +6264,9 @@ Note: since OXCE v7.2, also turn 0 (zero) can be used. It spawns reinforcements 
 
 === Battle Starting Conditions ===
 
-<div style="background:#ddffdd;">Defines various pre-conditions and limitations applied before a certain Battlescape mission, listed in ''"startingConditions:"''.
+Defines various pre-conditions and limitations applied before a certain Battlescape mission, listed in ''"startingConditions:"''.
 
 Starting conditions can be defined on alien deployments only (not on terrains):
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -6356,10 +6332,9 @@ More info: https://openxcom.org/forum/index.php/topic,4444.msg148706.html#msg148
 
 === Battle Enviro Effects ===
 
-<div style="background:#ddffdd;">Defines various effects applied during a certain Battlescape mission, listed in ''"enviroEffects:"''.
+Defines various effects applied during a certain Battlescape mission, listed in ''"enviroEffects:"''.
 
 Enviro effects can be defined on alien deployments and on terrains. If both are defined, deployment's enviro effects will be used.
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -6460,7 +6435,6 @@ Note: if the armor is transformed, it is not checked if it is allowed or not and
 | -1
 |}
 
-<div style="background:#ddffdd;">
 Note: there are limitations to what the effect can do, since we're not using a projectile and nobody is actually shooting
 * no power bonus based on shooting unit's stats (nobody is shooting, duh!)
 * no power range reduction (there is no projectile, range = 0)
@@ -6470,16 +6444,14 @@ Note: there are limitations to what the effect can do, since we're not using a p
 * no vanilla target morale loss when hurt; vanilla morale loss for fatal wounds still applies though
 * no setting target on fire (...could be added/implemented if needed)
 * no fire extinguisher
-</div>
 
 === Custom Palettes ===
 
-<div style="background:#ddffdd;">Defines custom 8bit palettes, listed in ''"customPalettes:"''.
+Defines custom 8bit palettes, listed in ''"customPalettes:"''.
 
 These palettes can:
 * either '''globally''' override the default game palettes
 * or serve as additional palettes used only in certain situations (see '''paletteTransformations''')
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -6723,7 +6695,7 @@ More info: https://openxcom.org/forum/index.php/topic,8615.msg132649.html#msg132
 
 ==== Manufacture Shortcuts ====
 
-<div style="background:#ddffdd;">Copies an existing manufacture project and allows break down of certain components into simpler components, listed in ''"manufactureShortcut:"''.</div>
+Copies an existing manufacture project and allows break down of certain components into simpler components, listed in ''"manufactureShortcut:"''.
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -6814,10 +6786,9 @@ Otherwise the damage reading is visible on the inventory screen using [ALT] on a
 | '''image_id'''
 | Filename of the [[UP001.SPK-UP042.SPK|background image]] displayed on this article, if applicable.
 
-<div style="background:#ddffdd;">
 In OXCE:
 * This attribute can be used also for ''Vehicle'' articles
-* If the name contains a '''"_CPAL" suffix''', its (custom) palette will be used instead of the default one. Relevant for ''Soldier types, Unit types, Craft, CraftWeapon, TextImage and Vehicle (HWP)'' articles. More info here: https://openxcom.org/forum/index.php/topic,4957.0.html</div>
+* If the name contains a '''"_CPAL" suffix''', its (custom) palette will be used instead of the default one. Relevant for ''Soldier types, Unit types, Craft, CraftWeapon, TextImage and Vehicle (HWP)'' articles. More info here: https://openxcom.org/forum/index.php/topic,4957.0.html
 | -
 |-
 | '''text'''
@@ -6873,9 +6844,8 @@ Example:
 | '''weapon'''
 | String ID of the weapon, only applicable to ''Vehicle'' (HWP/SWS) articles.
 
-<div style="background:#ddffdd;">
 In OXCE:
-* This attribute can be used also for ''Equipment'' articles</div>
+* This attribute can be used also for ''Equipment'' articles
 | -
 
 |- style="background-color:#ddffdd;"
@@ -7201,13 +7171,11 @@ Possible options:
 
 MissionScripts determines how many missions are spawned each month.
 
-<div style="background:#ddffdd;">
 Standard monthly mission scripts are defined under ''"missionScripts:"''.
 
 In OXCE, there are also adhoc mission scripts triggered by events any time during the month, those are defined under ''"adhocScripts:"''.
 
 More info: https://openxcom.org/forum/index.php?topic=12338.msg171478#msg171478
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -7377,11 +7345,9 @@ Relevant ruleset files for editing alien missions of "mission site" type (e.g. t
 
 === Arc Scripts ===
 
-<div style="background:#ddffdd;">
 ArcScripts determine high-level game progression. They are executed just before the monthly MissionScripts.
 
 Technically they are just "time-triggered research discoveries". More info: https://openxcom.org/forum/index.php/topic,7125.0.html
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -7488,22 +7454,18 @@ Several research triggers can be combined and all must be fulfilled.
 
 ==== Guidelines/Tips ====
 
-<div style="background:#ddffdd;">
 Possible usage, for inspiration:
 * Randomly give the player research A, B or C at the beginning - each research then unlocks specific tech at game start, giving the player different starting items/research for each new campaign
 * Randomly give the player (each month) one research topic D, E, F, etc. - each research then unlocks specific mission(s) for that month
 * Give tech G on month 0, tech H on month 1 and tech I on month 2 - for multi-mission story arcs spawning in sequence across several months
 * Give tech J and spawn corresponding mission, if mission is victory receive tech K, which then unlocks additional mission next month - for making missions dependent on the previous one
 * If research L is completed or if month X is achieved, give tech M at beginning of next month with the UFOPedia notification - this can be used to provide tips, tutorials, in-game message, whatever relevant info you want to give the player
-</div>
 
 === Event Scripts ===
 
-<div style="background:#ddffdd;">
 EventScripts determine when custom geoscape events occur. They are executed just after the monthly MissionScripts.
 
 More info: https://openxcom.org/forum/index.php/topic,7215.msg116753.html#msg116753
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -7622,11 +7584,9 @@ Several research triggers can be combined and all must be fulfilled.
 
 ==== Events ====
 
-<div style="background:#ddffdd;">
 Defines a Geoscape event that pops up, gives the player some background info and awards funds, score, items and/or research, listed in ''"events:"''.
 
 More info: https://openxcom.org/forum/index.php/topic,7215.msg116753.html#msg116753
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -7884,7 +7844,7 @@ This example shows how to access sprite number 60 from xcom1 mod. There is also 
 
 ==== Alternative for single sprites (OXCE only) ====
 
-<div style="background:#ddffdd;">Bigger mods can contain '''a lot''' of sprites.
+Bigger mods can contain '''a lot''' of sprites.
 
 To make the ruleset smaller and easier to read, you can use the following alternative way of defining single sprites.
 
@@ -7901,13 +7861,11 @@ Alternative method:
     fileSingle: Resources/MyImage.png 
 
 Notice how only 2 lines are needed instead of 4; and the beginning of both values is nicely aligned.
-</div>
 
 ==== Reserved sprite/spritesheet names ====
 
 '''FIXME''': add info about reserved names in OpenXcom too.
 
-<div style="background:#ddffdd;">
 OXCE adds several new sprites and spritesheets with pre-defined names, that serve various purposes. Most of these sprites are "empty" by default and not used. But modders have the option to define these sprites and activate extra functionality behind them.
 
 Below is the list of new sprites and spritesheets ('''FIXME''': add description and links/examples):
@@ -7922,7 +7880,6 @@ Below is the list of new sprites and spritesheets ('''FIXME''': add description 
 ** BigStunIndicator, BigWoundIndicator, BigBurnIndicator, BigShockIndicator
 ** FloorStunIndicator, FloorWoundIndicator, FloorBurnIndicator, FloorShockIndicator
 ** Flag[X]
-</div>
 
 === Extra Sounds ===
 
@@ -7950,14 +7907,12 @@ Example:
    files:
      55: Resources/Sounds/sample.wav
 
-<div style="background:#ffdddd;">
 '''When using .wav files, please pay attention to the file format!'''
 
 OpenXcom should work fine with:
 * uncompressed mono/stereo PCM
 * low bit depth (8bit or 16bit), '''16bit recommended''', 24bit is known to NOT work
 * low and standard sample rates (8-48 kHz), 22050 Hz or 44100 Hz recommended
-</div>
 
 === Music ===
 
@@ -8123,11 +8078,9 @@ Currently used only for inventory interface, specifies which stats are displayed
 
 [[Statstrings]] are used to automatically rename soldiers. They are case-sensitive and processed in the order in which they are specified. Processing is stopped either at the end of the list, or when a first rule with a name longer than 1 character (e.g. "Snpr") matches.
 
-<div style="background:#ddffdd;">
 Since OXCE v7.2, you can use also non-ASCII characters and they will be correctly counted as only 1 character.
 
 In OpenXcom, they will still count as multiple characters and will stop the processing (as described above).
-</div>
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -9222,8 +9175,7 @@ Note: this defines the land explosion offset. Underwater explosion offset is sma
 | 0
 |}
 
-<div style="background:#ddffdd;">And there are a few OXCE-only constants, that were put into this section for technical reasons.
-</div>
+And there are a few OXCE-only constants, that were put into this section for technical reasons.
 
 {| class="wikitable" width="100%"
 ! width="150"| Value
@@ -9428,7 +9380,6 @@ The rest is defined in ''vars.rul'' (for TFTD), or left untouched at default val
 
 === Recommended/Fixed User Options ===
 
-<div style="background:#ddffdd;">
 OpenXcom offers various settings in the [Options > Advanced] screen.
 
 Some of these settings however are actually not user settings, but rather mod settings. Or in other words, some settings are either not compatible with some mods or change the mod balance in an unacceptable way. Therefore, OXCE gives modders the option to fix these settings. i.e. set them to a desired value and not allow users to change them.
@@ -9454,7 +9405,6 @@ All these recommended options are listed in ''"recommendedUserOptions:"''. For e
 Below is a list of possible options to fix, their default English names and possible values, grouped by category.
 * There are more options (than listed below) in each category, but they are real user settings, so we don't list them here.
 * The codes are the same as used in ''options.cfg'' configuration file.
-</div>
 
 ==== General ====
 
@@ -9593,7 +9543,6 @@ Below is a list of possible options to fix, their default English names and poss
 
 === Scripts ===
 
-<div style="background:#ddffdd;">
 OXCE offers the ability to use a custom '''scripting language''' to modify game logic on certain places via script hooks.
 
 Scripts that change game graphics are run every frame. Others like hitUnit are only run when the event itself happens.
