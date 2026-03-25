@@ -3018,43 +3018,43 @@ Example 2: Power = 100. Primary damage rolled = for example 140. ToArmorPre = 0.
 |- style="background-color:#ddffdd;"
 | RandomType || 5 || 8 || 4 || 9 || 8 || 8 || 8 || 8 || 8 || 5 || 8
 |- style="background-color:#ddffdd;"
-| ResistType ||  || 1 || 2 || 3 || 4 || 5 || 6 || 7 || 8 || 9 || 10 ... 19
+| ResistType || &nbsp; || 1 || 2 || 3 || 4 || 5 || 6 || 7 || 8 || 9 || 10 ... 19
 |- style="background-color:#ddffdd;"
-| FireBlastCalc ||  ||  || true ||  ||  ||  ||  ||  ||  ||  || 
+| FireBlastCalc || &nbsp; || &nbsp; || true || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |- style="background-color:#ddffdd;"
-| IgnoreOverKill ||  || true || true || true || true || true || true || true || true || true || true
+| IgnoreOverKill || &nbsp; || true || true || true || true || true || true || true || true || true || true
 |- style="background-color:#ddffdd;"
-| IgnoreSelfDestruct ||  ||  || true || true ||  ||  || true || true ||  ||  || 
+| IgnoreSelfDestruct || &nbsp; || &nbsp; || true || true || &nbsp; || &nbsp; || true || true || &nbsp; || &nbsp; || &nbsp;
 |- style="background-color:#ddffdd;"
-| IgnorePainImmunity ||  ||  ||  ||  ||  ||  || true ||  ||  ||  || 
+| IgnorePainImmunity || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || true || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |- style="background-color:#ddffdd;"
-| IgnoreDirection ||  ||  || true ||  ||  ||  ||  ||  ||  || true || 
+| IgnoreDirection || &nbsp; || &nbsp; || true || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || true || &nbsp;
 |- style="background-color:#ddffdd;"
-| FixRadius ||  ||  || -1 || -1 ||  ||  || -1 ||  ||  || -1 || 
+| FixRadius || &nbsp; || &nbsp; || -1 || -1 || &nbsp; || &nbsp; || -1 || &nbsp; || &nbsp; || -1 || &nbsp;
 |- style="background-color:#ddffdd;"
-| RadiusEffectiveness ||  ||  || 0.03 || 0.05 ||  ||  || 0.05 ||  ||  || 0.05 || 
+| RadiusEffectiveness || &nbsp; || &nbsp; || 0.03 || 0.05 || &nbsp; || &nbsp; || 0.05 || &nbsp; || &nbsp; || 0.05 || &nbsp;
 |- style="background-color:#ddffdd;"
-| ArmorEffectiveness ||  ||  || 0.0 ||  ||  ||  ||  ||  ||  || 0.0 || 
+| ArmorEffectiveness || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || 0.0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| FireThreshold ||  ||  || 0 ||  ||  ||  ||  ||  ||  ||  || 
+| FireThreshold || &nbsp; || &nbsp; || 0 || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |- style="background-color:#ddffdd;"
-| SmokeThreshold ||  ||  ||  ||  ||  ||  ||  ||  ||  || 0 || 
+| SmokeThreshold || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || 0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| ToHealth ||  ||  || 1.0 ||  ||  ||  || 0.0 ||  ||  || 0.0 || 
+| ToHealth || &nbsp; || &nbsp; || 1.0 || &nbsp; || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || 0.0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| ToArmor ||  ||  || 0.0 ||  ||  ||  || 0.0 ||  ||  || 0.0 || 
+| ToArmor || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || 0.0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| ToWound ||  ||  || 0.0 ||  ||  ||  || 0.0 ||  ||  || 0.0 || 
+| ToWound || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || 0.0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| ToItem ||  ||  || 0.0 || 1.0 ||  ||  || 0.0 ||  ||  || 0.0 || 
+| ToItem || &nbsp; || &nbsp; || 0.0 || 1.0 || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || 0.0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| ToTile ||  ||  || 0.0 ||  ||  ||  || 0.0 ||  ||  || 0.0 || 
+| ToTile || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || 0.0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| ToStun ||  ||  || 0.0 ||  ||  ||  || 1.0 ||  ||  || 1.0 || 
+| ToStun || &nbsp; || &nbsp; || 0.0 || &nbsp; || &nbsp; || &nbsp; || 1.0 || &nbsp; || &nbsp; || 1.0 || &nbsp;
 |- style="background-color:#ddffdd;"
-| RandomStun ||  ||  ||  ||  ||  ||  || false ||  ||  ||  || 
+| RandomStun || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || false || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |- style="background-color:#ddffdd;"
-| TileDamageMethod ||  ||  || 2 || 2 ||  ||  || 2 ||  ||  || 2 || 
+| TileDamageMethod || &nbsp; || &nbsp; || 2 || 2 || &nbsp; || &nbsp; || 2 || &nbsp; || &nbsp; || 2 || &nbsp;
 |}
 
 === UFOs ===
