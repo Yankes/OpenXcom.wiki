@@ -350,7 +350,7 @@ Notes:
 | '''terrain'''
 | List of terrains (can be more than one) that correspond to each [[TEXTURE.DAT|Geoscape texture]].
 
-Terrains can be restricted to certain areas on the globe with '''area: (''[lon1, lon2, lat1, lat2]'')''' and '''weight: NUMBER''' that gives their chance of appearance.
+Terrains can be restricted to certain areas on the globe with '''area: (''[lon1,lon2,lat1,lat2]'')''' and '''weight: NUMBER''' that gives their chance of appearance.
 
 These textures are primarily used for UFO landing/crash sites.
 
@@ -514,7 +514,7 @@ Defines one of the [[Geoscape (EU)#World Regions/Countries|world regions]], list
 | 0
 |-
 | '''areas'''
-| List of "rectangles" on the globe defined as ''[lon1, lon2, lat1, lat2]''. Any activity within these areas counts towards the region's graph activity.
+| List of "rectangles" on the globe defined as ''[lon1,lon2,lat1,lat2]''. Any activity within these areas counts towards the region's graph activity.
 
 Example:
 ```yaml
@@ -540,8 +540,8 @@ Example:
 | '''missionZones'''
 | List of mission zones. Mission zones are used for generating waypoints for UFO trajectories, and also for spawning mission sites and alien bases.
 Each mission zone itself is a list of '''mission areas''', where each area is defined by:
-* a "rectangle" (''[lon1, lon2, lat1, lat2]'') defining a relevant section of the globe (does not need to be within the region itself)
-* or a single point (''[lon1, lon1, lat1, lat1]'') (a city) on the globe
+* a "rectangle" (''[lon1,lon2,lat1,lat2]'') defining a relevant section of the globe (does not need to be within the region itself)
+* or a single point (''[lon1,lon1,lat1,lat1]'') (a city) on the globe
 
 Example:
 ```yaml
@@ -986,7 +986,7 @@ Example: [0,[0,1],[2,3],[0,2,4]]
 |- style="background-color:#ddffdd;"
 | '''weaponStrings'''
 | A list describing the craft's weapon slots (up to 4 slots).
-| [STR_WEAPON_ONE, STR_WEAPON_TWO]
+| [STR_WEAPON_ONE,STR_WEAPON_TWO]
 |- style="background-color:#ddffdd;"
 | '''fixedWeapons'''
 | A list with fixed built-in craft weapons (up to 4 slots). More info: https://openxcom.org/forum/index.php/topic,9047.0.html
@@ -3389,14 +3389,14 @@ Note: does not apply to '''mapDataSets''' or anything else
 |-
 | '''civilianTypes'''
 | List of units to use as civilians for this mission.
-| [MALE_CIVILIAN, FEMALE_CIVILIAN]
+| [MALE_CIVILIAN,FEMALE_CIVILIAN]
 |-
 | '''music'''
 | The list of musics this terrain can choose from (unless overridden by alienDeployment).
 | -
 |-
 | '''depth'''
-| Minimum and maximum possible depth, format is [minDepth, maxDepth]. Sets the battlescape depth (randomly, unless overridden by alienDeployment).
+| Minimum and maximum possible depth, format is [minDepth,maxDepth]. Sets the battlescape depth (randomly, unless overridden by alienDeployment).
 | [0,0]
 |-
 | '''ambience'''
@@ -3415,7 +3415,7 @@ Note: does not apply to '''mapDataSets''' or anything else
 | The delay between random ambient sound effects in seconds. Chosen randomly between the defined min and max (after each sound played).
 
 Note: the time passes only when the game is not "busy" (= when you see the map tiles animate). When the tiles don't animate, the timer for ambient sounds doesn't tick.
-| [20, 60]
+| [20,60]
 |-
 | '''script'''
 | The map generation script name.
@@ -3514,7 +3514,7 @@ Example:
 
 ```
 In this example:
-* 3 items will be placed on the tile at coordinates [x,y,z] = [12, 15, 2]
+* 3 items will be placed on the tile at coordinates [x,y,z] = [12,15,2]
 * all 3 items can be different (''mixed: true''); if you wanted 3 items of the same type use ''mixed: false''
 * items are selected from the ''itemList'' randomly; to increase odds for a certain item type, you can add it to the list multiple times
 ** in our example STR_ITEM_1 has 25% chance, STR_ITEM_2 also 25% chance and STR_ITEM_3 a 50% chance
@@ -4153,7 +4153,7 @@ In OXCE, there are 10 additional (nameless) damage types, which you can name and
 | '''loftempsSet'''
 | List of [[LOFTEMPS]] IDs (1 for 1x1 units, 4 for 2x2 units) used to represent a unit wearing this armor in 3D voxel space.
 
-Notes: Because of bug in unit voxel logic for 2x2 units only '''[ 92, 89, 90, 91 ]''' is correctly handled
+Notes: Because of bug in unit voxel logic for 2x2 units only '''[92,89,90,91]''' is correctly handled
 | -
 |- style="color:#666666;"
 | '''loftemps'''
@@ -4207,13 +4207,13 @@ Doesn't have any suggested use, feel free to use it to recolor anything you want
 | New color index (0-255) for "face pixels". List of 8 values corresponding to the following avatars:
 * Male Blond, Female Blond, Male Brown, Female Brown, Male Asian, Female Asian, Male African, Female African
 Aliens and civilians use random value from this list. Value 0 means "no change".
-Example: [96, 96, 96, 96, 160, 160, 163, 163]
+Example: [96,96,96,96,160,160,163,163]
 | -
 |-
 | '''spriteHairColor'''
 | New color index (0-255) for "hair pixels". List of 8 values corresponding to the same avatars as above.
 Aliens and civilians use random value from this list. Value 0 means "no change".
-Example: [144, 144, 164, 164, 245, 245, 166, 166]
+Example: [144,144,164,164,245,245,166,166]
 | -
 |-
 | '''spriteUtileColor'''
@@ -7019,7 +7019,7 @@ Defines a trajectory carried out by an UFO during an [[#Alien Missions|alien mis
 | 5
 |-
 | '''waypoints'''
-| List of items defining the waypoints and flight segments for the UFO to traverse, defined as ''[zone, altitude, speed]''.<br>
+| List of items defining the waypoints and flight segments for the UFO to traverse, defined as ''[zone,altitude,speed]''.<br>
 '''zone''': Regional missionZone index (used to randomly generate the waypoint's coordinates).<br>
 '''altitude''': UFO altitude:
 * 0 - Ground
@@ -8173,7 +8173,7 @@ More info: https://openxcom.org/forum/index.php?topic=12711.0
 | ''required''
 |-
 | '''size'''
-| Some elements have configurable size. Defined as [width, height].
+| Some elements have configurable size. Defined as [width,height].
 | -
 |-
 | '''pos'''
@@ -8234,7 +8234,7 @@ In OpenXcom, they will still count as multiple characters and will stop the proc
 '''throwing'''
 | One or more stat ranges are AND-ed together to find a match.
 
-Each range has a format [min, max]. Use YAML standard tilde (~) to indicate empty value (interpreted as 0 for min and as 255 for max).
+Each range has a format [min,max]. Use YAML standard tilde (~) to indicate empty value (interpreted as 0 for min and as 255 for max).
 | -
 |-
 | '''melee'''<br>
@@ -8415,7 +8415,7 @@ More info: https://openxcom.org/forum/index.php/topic,7371.0.html
 |- style="background-color:#ddffdd;"
 | '''unitResponseSoundsFrequency'''
 | Sets the probabilities of unit response sounds being played (each time). First number is for "select unit" sound, second for "start moving" sound, third for "select weapon" sound and fourth for the "annoyed" sound.
-| [100, 100, 100, 20]
+| [100,100,100,20]
 |- style="background-color:#ddffdd;"
 | '''unitResponseSounds'''
 | Custom unit response sounds per individual soldier name... when soldier type/armor/gender is just not RPG enough :) Hardcore.
@@ -8756,8 +8756,8 @@ More info: https://openxcom.org/forum/index.php/topic,10195.msg143054.html#msg14
 | 60
 |- style="background-color:#ddffdd;"
 | '''pilotBraveryThresholds'''
-| The pilot's bravery needed for [Very Bold, Bold, Normal] approach speed during dogfights. If neither is reached, approach speed is Cowardly.
-| [90, 80, 30]
+| The pilot's bravery needed for [Very Bold,Bold,Normal] approach speed during dogfights. If neither is reached, approach speed is Cowardly.
+| [90,80,30]
 |- style="background-color:#ddffdd;"
 | '''showDogfightDistanceInKm'''
 | Should the distance between the craft and a UFO be shown in kilometers (true) or in vanilla units (false)? Vanilla units equal to 8-times the distance in kilometers.
@@ -8788,7 +8788,7 @@ More info: https://openxcom.org/forum/index.php/topic,10195.msg143054.html#msg14
     - 25
 
 ```
-| [400, 200, 100, 50, 25]
+| [400,200,100,50,25]
 |- style="background-color:#ddffdd;"
 | '''hunterKillerFastRetarget'''
 | If enabled, the UFO hunter-killers can reconsider their target every 5 seconds on low game speeds (5sec/1min) and every 10 minutes on all other game speeds. If disabled, it is only every 10 minutes on all game speeds.
@@ -8853,7 +8853,7 @@ Hint: also check '''instaHyper''' UFO attribute.
 ! width="80" | Default
 |-
 | '''alienFuel'''
-| Name of an item representing alien fuel and a quantity to recover from a single fuel cell. Format: [name, quantity].
+| Name of an item representing alien fuel and a quantity to recover from a single fuel cell. Format: [name,quantity].
 | [-,-]
 |- style="background-color:#ddffdd;"
 | '''baseDefenseMapFromLocation'''
@@ -9272,15 +9272,15 @@ Note: does not affect regularly spawned retaliation missions (via monthly missio
 |-
 | '''aimAndArmorMultipliers'''
 | Affects armor values and firing accuracy of aliens for different difficulty levels.
-| [0.5, 1.0, 1.0, 1.0, 1.0]
+| [0.5,1.0,1.0,1.0,1.0]
 |- style="background-color:#ddffdd;"
 | '''aimMultipliers'''
 | Affects firing accuracy of aliens for different difficulty levels.
-| [0.5, 1.0, 1.0, 1.0, 1.0]
+| [0.5,1.0,1.0,1.0,1.0]
 |- style="background-color:#ddffdd;"
 | '''armorMultipliers'''
 | Affects armor values of aliens for different difficulty levels.
-| [0.5, 1.0, 1.0, 1.0, 1.0]
+| [0.5,1.0,1.0,1.0,1.0]
 |- style="background-color:#ddffdd;"
 | '''armorMultipliersAbs'''
 | Affects armor values of aliens for different difficulty levels. These are absolute values, not percentages.
@@ -9343,7 +9343,7 @@ Some of these constants can be considered as difficulty settings, and vanilla ru
 | 50
 |-
 | '''fireDamageRange'''
-| Defines the damage range for incendiary weapons. Format is: [min, max].
+| Defines the damage range for incendiary weapons. Format is: [min,max].
 | [5,10]
 |}
 
