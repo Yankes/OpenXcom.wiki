@@ -981,8 +981,8 @@ In OXCE, you can have up to '''4 weapons''' (or other accessories)
 | '''weaponTypes'''
 | A list defining compatible weapon types for this craft type. Up to 4 slots, and each slot can have up to 4 compatible weapon types.
 
-Example: [0, [0, 1], [2,3], [0,2,4]]
-| [0, 0, 0, 0]
+Example: [0,[0,1],[2,3],[0,2,4]]
+| [0,0,0,0]
 |- style="background-color:#ddffdd;"
 | '''weaponStrings'''
 | A list describing the craft's weapon slots (up to 4 slots).
@@ -1129,7 +1129,7 @@ Note: Skyranger, Interceptor, Triton and Barracuda have this turned on (for back
 | -
 |- style="background-color:#ddffdd;"
 | '''craftInventoryTile'''
-| Coordinates [x, y, z] of the craft inventory tile (weapon's pile) in the craft. If not specified, tile occupied by the first soldier is used.
+| Coordinates [x,y,z] of the craft inventory tile (weapon's pile) in the craft. If not specified, tile occupied by the first soldier is used.
 
 Note: You can change this attribute only if your mod also contains the '''battlescapeTerrainData''' attribute. Since OXCE 7.4.4 this limitation doesn't apply.
 
@@ -1147,7 +1147,7 @@ More info: https://openxcom.org/forum/index.php/topic,10713.msg161170.html#msg16
 | -
 |-
 | '''deployment'''
-| Custom positions for the unit deployment in the craft, listed as: ''[x, y, z, facing]''
+| Custom positions for the unit deployment in the craft, listed as: ''[x,y,z,facing]''
 If not specified, units are placed on empty spots from top-left to bottom-right facing top-right.
 | -
 |- style="background-color:#ddffdd;"
@@ -3352,7 +3352,7 @@ Defines one of the sections of the [[Inventory TU Table|Battlescape inventory]] 
 | 0
 |-
 | '''slots'''
-| List of the grid slots (''[x, y]'') that this section is composed of. For example, to make a 2x2 section, you would have ''[0, 0] [0, 1] [1, 0] [1, 1]''.
+| List of the grid slots (''[x,y]'') that this section is composed of. For example, to make a 2x2 section, you would have ''[0,0] [0,1] [1,0] [1,1]''.
 | -
 |-
 | '''costs'''
@@ -3397,7 +3397,7 @@ Note: does not apply to '''mapDataSets''' or anything else
 |-
 | '''depth'''
 | Minimum and maximum possible depth, format is [minDepth, maxDepth]. Sets the battlescape depth (randomly, unless overridden by alienDeployment).
-| [0, 0]
+| [0,0]
 |-
 | '''ambience'''
 | The ambient sound effect. Sound ID from [[#Extra_Sounds|BATTLE.CAT]].
@@ -3446,13 +3446,13 @@ Note: if enviro effects are defined both on terrain and on alien deployment, the
 | '''width'''
 | Width of this map block in Battlescape grid units.
 
-Note: in '''MapView''' tool (tested on version 1.6.0.0), this is called ''length''. MapView's dimensions [w, l, h] correspond to OpenXcom's dimensions [l,w,h].
+Note: in '''MapView''' tool (tested on version 1.6.0.0), this is called ''length''. MapView's dimensions [w,l,h] correspond to OpenXcom's dimensions [l,w,h].
 | 10
 |-
 | '''length'''
 | Length of this map block in Battlescape grid units.
 
-Note: in '''MapView''' tool (tested on version 1.6.0.0), this is called ''width''. MapView's dimensions [w, l, h] correspond to OpenXcom's dimensions [l,w,h].
+Note: in '''MapView''' tool (tested on version 1.6.0.0), this is called ''width''. MapView's dimensions [w,l,h] correspond to OpenXcom's dimensions [l,w,h].
 | 10
 |-
 | '''height'''
@@ -3472,7 +3472,7 @@ Hint: all maps with an XCOM/Alien craft require at least one map block assigned 
 | 0
 |-
 |'''revealedFloors'''
-| Map block floor to be revealed from the very beginning; use a list "[0, 1, ..]" to reveal multiple floors
+| Map block floor to be revealed from the very beginning; use a list "[0,1,..]" to reveal multiple floors
 | -
 |-
 | '''items'''
@@ -3544,7 +3544,7 @@ Example:
 | -
 |- style="background-color:#ddffdd;"
 | '''craftInventoryTile'''
-| Coordinates [x, y, z] of the "craft" inventory tile (weapon's pile) in the terrain map block.
+| Coordinates [x,y,z] of the "craft" inventory tile (weapon's pile) in the terrain map block.
 
 More info: https://openxcom.org/forum/index.php?topic=12597.msg171356#msg171356
 | -
@@ -3695,7 +3695,7 @@ Defines how the battlescape maps are generated from the available map blocks, li
 |-
 | '''rects'''
 | A list of possible areas on the map where (random) placement/checks/removal can happen. If not specified, entire map is considered.
-Each item in the list is a group of four integers [x, y, width, length].
+Each item in the list is a group of four integers [x,y,width,length].
 | -
 |-
 | '''label'''
@@ -3703,15 +3703,15 @@ Each item in the list is a group of four integers [x, y, width, length].
 | 0
 |-
 | '''conditionals'''
-| Defines the pre-conditions for the execution of this command. For example [1, -4] means it will be executed if command with '''label''' 1 was a success and command with '''label''' 4 failed.
+| Defines the pre-conditions for the execution of this command. For example [1,-4] means it will be executed if command with '''label''' 1 was a success and command with '''label''' 4 failed.
 Note: commands that are not yet executed are always in failed state.
 | 0
 |-
 | '''size'''
-| Size of map blocks that can be placed/checked/removed within '''rects'''. Only width (sizeX) and length (sizeY) are relevant. Can be specified as a single value, which is then used as both width and length; or as group of up to three values [x, y, z].
+| Size of map blocks that can be placed/checked/removed within '''rects'''. Only width (sizeX) and length (sizeY) are relevant. Can be specified as a single value, which is then used as both width and length; or as group of up to three values [x,y,z].
 
 Also used for resize command type, which can use also the height value (sizeZ).
-| [1, 1, 0]
+| [1,1,0]
 |- style="background-color:#ddffdd;"
 | '''markAsReinforcementsBlock'''
 | Marks blocks placed during this command as relevant for in-battle alien/civilian '''reinforcements'''.
@@ -5912,14 +5912,14 @@ More info: https://openxcom.org/forum/index.php/topic,6477.0.html
 | -1
 |-
 | '''depth'''
-| [''min'', ''max''] -- Defines the depth range to randomly choose from for this mission.
-| [0, 0]
+| [''min'',''max''] -- Defines the depth range to randomly choose from for this mission.
+| [0,0]
 |-
 | '''duration'''
-| [''min'', ''max''] -- Minimum and maximum duration of this mission on the Geoscape (in hours).
+| [''min'',''max''] -- Minimum and maximum duration of this mission on the Geoscape (in hours).
 
 '''Important''': mission duration should be at least 2 hours... if it's just 1 hour and it spawns at the whole hour, it also despawns at the same moment... and crashes the game!
-| [0, 0]
+| [0,0]
 |-
 | '''music'''
 | The list of musics this mission can choose from (if not specified, the music is taken from the terrain).
@@ -6078,11 +6078,11 @@ The following group of attributes is related to mission objectives (listed in a 
 |-
 | '''objectiveComplete'''
 | The string and score adjustment to be shown on the mission debriefing.
-| [-, 0]
+| [-,0]
 |-
 | '''objectiveFailed'''
 | The string and score adjustment to be shown on the mission debriefing.
-| [-, 0]
+| [-,0]
 |- style="background-color:#ddffdd;"
 | '''missionCompleteText'''
 | Custom mission successful debriefing title.
@@ -7312,7 +7312,7 @@ More info: https://openxcom.org/forum/index.php?topic=12338.msg171478#msg171478
 | 0
 |-
 | '''conditionals'''
-| Defines the conditions that allows the execution of this command. For example, [1, -4] means it will be executed if command with '''label''' 1 was a success and command with '''label 4''' failed.
+| Defines the conditions that allows the execution of this command. For example, [1,-4] means it will be executed if command with '''label''' 1 was a success and command with '''label 4''' failed.
 
 Commands that are not yet executed are always in failed state.
 | -
@@ -8177,7 +8177,7 @@ More info: https://openxcom.org/forum/index.php?topic=12711.0
 | -
 |-
 | '''pos'''
-| Some elements have configurable position. Defined as [x, y], where x<320 and y<200.
+| Some elements have configurable position. Defined as [x,y], where x<320 and y<200.
 | -
 |-
 | '''color'''
@@ -8361,11 +8361,11 @@ More info about multiple game endings: https://openxcom.org/forum/index.php/topi
 |-
 | '''captionSize'''
 | The size of the text box, in pixels, in which to display the caption.
-| [320, 200]
+| [320,200]
 |-
 | '''captionPos'''
 | The screen position at which to display the caption.
-| [0, 0]
+| [0,0]
 |-
 | '''captionColor'''
 | The palette index to use for the caption color.
@@ -8854,7 +8854,7 @@ Hint: also check '''instaHyper''' UFO attribute.
 |-
 | '''alienFuel'''
 | Name of an item representing alien fuel and a quantity to recover from a single fuel cell. Format: [name, quantity].
-| [-, -]
+| [-,-]
 |- style="background-color:#ddffdd;"
 | '''baseDefenseMapFromLocation'''
 | Whether or not to load additional base defense terrain from globe texture. 0 = no, 1 = yes.
@@ -9225,7 +9225,7 @@ OXCE: number of additional units in reinforcement waves for '''dQty''' and '''ex
 * Together with '''statGrowthMultipliers''' affects how alien stats change with difficulty level | + (statGrowthMultipliers/100) * difficultyCoefficient
 * Does not affect aimAndArmorMultipliers, aimMultipliers and armorMultipliers.
 * OXCE: Does not affect statGrowthMultipliersAbs and armorMultipliersAbs.
-| [0, 1, 2, 3, 4]
+| [0,1,2,3,4]
 |- style="background-color:#ddffdd;"
 | '''difficultyCoefficientOverrides'''
 | Ability to override '''difficultyCoefficient''' effects:
@@ -9268,7 +9268,7 @@ Example (with some vanilla values):
 | Defines a delay (in months, per difficulty level) for spawning retaliation missions after dogfights. If the campaign is still in the "protected period", retaliation missions won't spawn. This can be used to prevent unlucky base defense missions in early game for beginners.
 
 Note: does not affect regularly spawned retaliation missions (via monthly mission script), nor alien base gen/hunt missions.
-| [0, 0, 0, 0, 0]
+| [0,0,0,0,0]
 |-
 | '''aimAndArmorMultipliers'''
 | Affects armor values and firing accuracy of aliens for different difficulty levels.
@@ -9284,7 +9284,7 @@ Note: does not affect regularly spawned retaliation missions (via monthly missio
 |- style="background-color:#ddffdd;"
 | '''armorMultipliersAbs'''
 | Affects armor values of aliens for different difficulty levels. These are absolute values, not percentages.
-| [0, 0, 0, 0, 0]
+| [0,0,0,0,0]
 |-
 | '''statGrowthMultipliers'''
 | Affects unit stats of aliens for different difficulty levels.
@@ -9344,7 +9344,7 @@ Some of these constants can be considered as difficulty settings, and vanilla ru
 |-
 | '''fireDamageRange'''
 | Defines the damage range for incendiary weapons. Format is: [min, max].
-| [5, 10]
+| [5,10]
 |}
 
 These constants can be especially interesting for hybrid mods (UFO/TFTD hybrids).
@@ -9517,7 +9517,7 @@ The rest is defined in ''vars.rul'' (for TFTD), or left untouched at default val
 |-
 | '''windowPopup'''
 | Sounds played (one chosen randomly) when a window pops up.
-| [1, 2, 3]
+| [1,2, 3]
 |-
 | '''ufoFire'''
 | Sound of a UFO firing.
