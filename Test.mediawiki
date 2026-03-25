@@ -478,7 +478,7 @@ In OXCE, the same kind of ruleset can be used to define "extra globe labels" so 
 | 0 (not used)
 |-
 | '''areas'''
-| List of "rectangles" on the globe defined as [''lon1'' ''lon2'' ''lat1'' ''lat2'']. Any activity within these areas counts towards the country's graph activity and affects their opinion of the player.
+| List of "rectangles" on the globe defined as ''[lon1,lon2,lat1,lat2]''. Any activity within these areas counts towards the country's graph activity and affects their opinion of the player.
 | -
 |- style="background-color:#ddffdd;"
 | '''zoomLevel'''
@@ -1543,7 +1543,7 @@ Note: you ''can'' use the item even if the requirements are not met... you just 
 | 0
 |- style="background-color:#ddffdd;"
 | '''monthlySalary'''
-| Monthly salary of "other employees" (represented as items in Stores). This is practically identical to monthlyMaintenance, it just shows on a different place in the [Monthly costs] screen.
+| Monthly salary of "other employees" (represented as items in Stores). This is practically identical to monthlyMaintenance, it just shows on a different place in the [[Monthly costs]] screen.
 
 Note: the "other employees" can't do much (yet), but you could use them for example to increase your Stores capacity (by giving them negative '''size''')... representing increased storage effectiveness by hiring specialized logistics personnel (or outsourcing storage completely).
 | 0
@@ -1557,7 +1557,7 @@ Note: the "other employees" can't do much (yet), but you could use them for exam
 ! width="80" | Default
 |- style="background-color:#ddffdd;"
 | '''customItemPreviewIndex'''
-| Allows to have different icons for different types of Vehicles (HWP/SWS) on the [Craft Info] screen. Defined either as a single index into the CustomItemPreviews spritesheet, or as a list of indices (for bigger icons). 
+| Allows to have different icons for different types of Vehicles (HWP/SWS) on the [[Craft Info]] screen. Defined either as a single index into the CustomItemPreviews spritesheet, or as a list of indices (for bigger icons).
 
 Since OXCE v7.13: Ability to use `customItemPreviewIndex` for normal items too: https://openxcom.org/forum/index.php?topic=12122.0
 | -
@@ -2764,7 +2764,7 @@ Defines some extra behavior (and list order) of item categories, listed in ''"it
 | ''required''
 |- style="background-color:#ddffdd;"
 | '''hidden'''
-| Defines whether this category should be hidden in the filter on the [Craft Equipment] screen.
+| Defines whether this category should be hidden in the filter on the [[Craft Equipment]] screen.
 
 Note: categories not shown to the player are still useful for the modder sometimes.
 | false
@@ -4236,7 +4236,7 @@ Value 0 means "no change".
 | -
 |- style="background-color:#ddffdd;"
 | '''customArmorPreviewIndex'''
-| Allows to have different icons for different types of armor on the [Craft Info] screen. Defined either as a single index into the '''CustomArmorPreviews''' spritesheet, or as a list of indices (for bigger icons).
+| Allows to have different icons for different types of armor on the [[Craft Info]] screen. Defined either as a single index into the '''CustomArmorPreviews''' spritesheet, or as a list of indices (for bigger icons).
 | 0
 |- style="background-color:#ddffdd;"
 | '''allowsRunning'''
@@ -5658,7 +5658,7 @@ In OXCE, a list of sound IDs can be used too, the game then chooses one randomly
 | -1
 |- style="background-color:#ddffdd;"
 | '''showFullNameInAlienInventory'''
-| Defines whether the [Alien Inventory] screen (accessible via middle-click on a unit) should display a unit's type/name or just a unit's race.
+| Defines whether the [[Alien Inventory]] screen (accessible via middle-click on a unit) should display a unit's type/name or just a unit's race.
 
 Possible options:
 * -1 = use global setting (show the race by default)
@@ -5892,11 +5892,11 @@ More info: https://openxcom.org/forum/index.php/topic,6477.0.html
 | BACK03.SCR
 |- style="background-color:#ddffdd;"
 | '''alertDescription'''
-| String ID of the additional mission description (displayed when clicking on the [Info] button on the [Target Info] screen).
+| String ID of the additional mission description (displayed when clicking on the [[Info]] button on the [[Target Info]] screen).
 | -
 |- style="background-color:#ddffdd;"
 | '''alertSound'''
-| Sound ID from GEO.CAT to be played when the [Mission Detected] screen pops up.
+| Sound ID from GEO.CAT to be played when the [[Mission Detected]] screen pops up.
 | -1
 |-
 | '''briefing'''
@@ -6454,7 +6454,7 @@ Enviro effects can be defined on alien deployments and on terrains. If both are 
 | '''environmentalConditions'''
 | A set of [[#Environmental Conditions|environmental conditions]] (one for each faction: STR_FRIENDLY, STR_HOSTILE or STR_NEUTRAL), see below. Environmental conditions define a special effect applied to each unit of a given faction at the beginning of their turn. This can be for example damage in toxic environment, stun in harsh environment, morale decrease in tough battles, etc.
 
-Note: the player is informed about the effects applied on the [Next Turn] screen.
+Note: the player is informed about the effects applied on the [[Next Turn]] screen.
 | -
 |- style="background-color:#ddffdd;"
 | '''armorTransformations'''
@@ -6504,7 +6504,7 @@ Note: if the armor is transformed, it is not checked if it is allowed or not and
 | 1000
 |- style="background-color:#ddffdd;"
 | '''message'''
-| String ID of the message displayed on the [Next Turn] screen, explaining to the player what is happening.
+| String ID of the message displayed on the [[Next Turn]] screen, explaining to the player what is happening.
 | -
 |- style="background-color:#ddffdd;"
 | '''color'''
@@ -6878,7 +6878,7 @@ In OXCE, the TFTD-style articles can also be used in UFO-based mods.
 | '''requires'''
 | List of [[#Research|topics]] (string IDs) that must be researched to unlock this article. If none are specified, this article is unlocked from the start.
 If using lootable weapons ('alien' weapons that can be used without research) needing a research to fully unlock, make sure to define it on both the weapon and ammo.
-Otherwise the damage reading is visible on the inventory screen using [ALT] on a clip. 
+Otherwise the damage reading is visible on the inventory screen using ''ALT'' on a clip.
 | -
 |- style="background-color:#ddffdd;"
 | '''disabledBy'''
@@ -8665,7 +8665,7 @@ More info: https://openxcom.org/forum/index.php/topic,10845.0.html
 | 30
 |- style="background-color:#ddffdd;"
 | '''shortRadarRange'''
-| The maximum radar range still considered as short (for [Base Info] screen purposes). If not specified (0), the smallest range from all radar facilities is used.
+| The maximum radar range still considered as short (for [[Base Info]] screen purposes). If not specified (0), the smallest range from all radar facilities is used.
 | 0
 |- style="background-color:#ddffdd;"
 | '''buildTimeReductionScaling'''
@@ -8688,7 +8688,7 @@ More info: https://openxcom.org/forum/index.php/topic,10845.0.html
 | false
 |- style="background-color:#ddffdd;"
 | '''maxLookVariant'''
-| The maximum supported lookVariant (0-63) used in [Change Soldier Avatar] dialog.
+| The maximum supported lookVariant (0-63) used in [[Change Soldier Avatar]] dialog.
 | 0
 |- style="background-color:#ddffdd;"
 | '''flagByKills'''
@@ -8756,7 +8756,7 @@ More info: https://openxcom.org/forum/index.php/topic,10195.msg143054.html#msg14
 | 60
 |- style="background-color:#ddffdd;"
 | '''pilotBraveryThresholds'''
-| The pilot's bravery needed for [Very Bold,Bold,Normal] approach speed during dogfights. If neither is reached, approach speed is Cowardly.
+| The pilot's bravery needed for ''[VeryBold,Bold,Normal]'' approach speed during dogfights. If neither is reached, approach speed is Cowardly.
 | [90,80,30]
 |- style="background-color:#ddffdd;"
 | '''showDogfightDistanceInKm'''
@@ -8947,7 +8947,7 @@ More info: https://openxcom.org/forum/index.php/topic,4057.msg59352.html#msg5935
 | -
 |- style="background-color:#ddffdd;"
 | '''showFullNameInAlienInventory'''
-| A global default value for showing unit name (true) or unit race (false) in the [Alien Inventory] screen. Can be overridden per unit type.
+| A global default value for showing unit name (true) or unit race (false) in the [[Alien Inventory]] screen. Can be overridden per unit type.
 | false
 |- style="background-color:#ddffdd;"
 | '''destroyedFacility'''
@@ -9517,7 +9517,7 @@ The rest is defined in ''vars.rul'' (for TFTD), or left untouched at default val
 |-
 | '''windowPopup'''
 | Sounds played (one chosen randomly) when a window pops up.
-| [1,2, 3]
+| [1,2,3]
 |-
 | '''ufoFire'''
 | Sound of a UFO firing.
@@ -9574,7 +9574,7 @@ The rest is defined in ''vars.rul'' (for TFTD), or left untouched at default val
 
 === Recommended/Fixed User Options ===
 
-OpenXcom offers various settings in the [Options > Advanced] screen.
+OpenXcom offers various settings in the [[Options > Advanced]] screen.
 
 Some of these settings however are actually not user settings, but rather mod settings. Or in other words, some settings are either not compatible with some mods or change the mod balance in an unacceptable way. Therefore, OXCE gives modders the option to fix these settings. i.e. set them to a desired value and not allow users to change them.
 
